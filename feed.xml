@@ -1,5 +1,102 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://chaoyi-z.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://chaoyi-z.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-11-14T21:07:09+00:00</updated><id>https://chaoyi-z.github.io/feed.xml</id><title type="html">Chaoyi Zhang</title><subtitle>Chaoyi Zhang, postdoctoral fellow in the Guoping Feng Lab at MIT, studying the neurobiological mechanisms of psychiatric disease in non-human primate models.
-</subtitle><entry><title type="html">Summer 2026: mentoring three young scientists</title><link href="https://chaoyi-z.github.io/blog/2026/summer-2026-mentoring/" rel="alternate" type="text/html" title="Summer 2026: mentoring three young scientists" /><published>2026-08-31T13:00:00+00:00</published><updated>2026-08-31T13:00:00+00:00</updated><id>https://chaoyi-z.github.io/blog/2026/summer-2026-mentoring</id><content type="html" xml:base="https://chaoyi-z.github.io/blog/2026/summer-2026-mentoring/"><![CDATA[<p>A lot of fun working with three talented young people this summer — two summer students and a new technician:</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://chaoyi-z.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://chaoyi-z.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-11-23T23:45:46+00:00</updated><id>https://chaoyi-z.github.io/feed.xml</id><title type="html">Chaoyi Zhang</title><subtitle>Chaoyi Zhang, postdoctoral fellow in the Guoping Feng Lab at MIT, studying the neurobiological mechanisms of psychiatric disease in non-human primate models.
+</subtitle><entry><title type="html">Poster at Neuroscience 2026 (SfN Annual Meeting)</title><link href="https://chaoyi-z.github.io/blog/2026/sfn-neuroscience-2026/" rel="alternate" type="text/html" title="Poster at Neuroscience 2026 (SfN Annual Meeting)" /><published>2026-11-18T18:00:00+00:00</published><updated>2026-11-18T18:00:00+00:00</updated><id>https://chaoyi-z.github.io/blog/2026/sfn-neuroscience-2026</id><content type="html" xml:base="https://chaoyi-z.github.io/blog/2026/sfn-neuroscience-2026/"><![CDATA[<p>In November 2026 I attended <a href="https://www.sfn.org/meetings/neuroscience-2026">Neuroscience 2026</a>, the Society for Neuroscience annual meeting, where I presented a poster on Wednesday, November 18 (Session I.06 Social Cognition, Presentation LBP084.09):</p>
+
+<blockquote>
+  <p><strong>Reading the social brain with volumetric functional ultrasound imaging in behaving marmosets</strong></p>
+</blockquote>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure>
+
+  <picture>
+    
+    <source class="responsive-img-srcset" media="(max-width: 480px)" srcset="/assets/img/SFN-2026/poster-480.webp" />
+    <source class="responsive-img-srcset" media="(max-width: 800px)" srcset="/assets/img/SFN-2026/poster-800.webp" />
+    <source class="responsive-img-srcset" media="(max-width: 1400px)" srcset="/assets/img/SFN-2026/poster-1400.webp" />
+    
+
+    <!-- Fallback to the original file -->
+    <img src="/assets/img/SFN-2026/poster.jpg" class="img-fluid rounded z-depth-1" width="auto" height="auto" data-zoomable="" onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
+
+  </picture>
+
+</figure>
+
+    </div>
+</div>
+
+<div class="caption">
+    At my poster, board B67
+</div>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure>
+
+  <picture>
+    
+    <source class="responsive-img-srcset" media="(max-width: 480px)" srcset="/assets/img/SFN-2026/poster-visitors-480.webp" />
+    <source class="responsive-img-srcset" media="(max-width: 800px)" srcset="/assets/img/SFN-2026/poster-visitors-800.webp" />
+    <source class="responsive-img-srcset" media="(max-width: 1400px)" srcset="/assets/img/SFN-2026/poster-visitors-1400.webp" />
+    
+
+    <!-- Fallback to the original file -->
+    <img src="/assets/img/SFN-2026/poster-visitors.jpg" class="img-fluid rounded z-depth-1" width="auto" height="auto" data-zoomable="" onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
+
+  </picture>
+
+</figure>
+
+    </div>
+</div>
+
+<div class="caption">
+    With colleagues at the poster
+</div>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure>
+
+  <picture>
+    
+    <source class="responsive-img-srcset" media="(max-width: 480px)" srcset="/assets/img/SFN-2026/dinner-480.webp" />
+    <source class="responsive-img-srcset" media="(max-width: 800px)" srcset="/assets/img/SFN-2026/dinner-800.webp" />
+    <source class="responsive-img-srcset" media="(max-width: 1400px)" srcset="/assets/img/SFN-2026/dinner-1400.webp" />
+    
+
+    <!-- Fallback to the original file -->
+    <img src="/assets/img/SFN-2026/dinner.jpg" class="img-fluid rounded z-depth-1" width="auto" height="auto" data-zoomable="" onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
+
+  </picture>
+
+</figure>
+
+    </div>
+    <div class="col-sm mt-3 mt-md-0">
+        <figure>
+
+  <picture>
+    
+    <source class="responsive-img-srcset" media="(max-width: 480px)" srcset="/assets/img/SFN-2026/group-dinner-480.webp" />
+    <source class="responsive-img-srcset" media="(max-width: 800px)" srcset="/assets/img/SFN-2026/group-dinner-800.webp" />
+    <source class="responsive-img-srcset" media="(max-width: 1400px)" srcset="/assets/img/SFN-2026/group-dinner-1400.webp" />
+    
+
+    <!-- Fallback to the original file -->
+    <img src="/assets/img/SFN-2026/group-dinner.jpg" class="img-fluid rounded z-depth-1" width="auto" height="auto" data-zoomable="" onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
+
+  </picture>
+
+</figure>
+
+    </div>
+</div>
+
+<div class="caption">
+    Dinners with colleagues and friends during the meeting
+</div>]]></content><author><name></name></author><category term="Conferences" /><category term="Conferences" /><summary type="html"><![CDATA[Reading the social brain with volumetric functional ultrasound imaging in behaving marmosets]]></summary></entry><entry><title type="html">Summer 2026: mentoring three young scientists</title><link href="https://chaoyi-z.github.io/blog/2026/summer-2026-mentoring/" rel="alternate" type="text/html" title="Summer 2026: mentoring three young scientists" /><published>2026-08-31T13:00:00+00:00</published><updated>2026-08-31T13:00:00+00:00</updated><id>https://chaoyi-z.github.io/blog/2026/summer-2026-mentoring</id><content type="html" xml:base="https://chaoyi-z.github.io/blog/2026/summer-2026-mentoring/"><![CDATA[<p>A lot of fun working with three talented young people this summer — two summer students and a new technician:</p>
 
 <ul>
   <li><strong>Taoran Ye</strong> — functional ultrasound data analysis</li>
@@ -486,52 +583,4 @@
 
 <div class="caption">
     ACEing Autism, Spring 2025 session
-</div>]]></content><author><name></name></author><category term="Outreach" /><category term="Outreach" /><summary type="html"><![CDATA[A spring session on court with ACEing Autism, which supports children and adults with ASD through tennis]]></summary></entry><entry><title type="html">I created an Youtube channel to memory my life</title><link href="https://chaoyi-z.github.io/blog/2024/My-you-tube-channel/" rel="alternate" type="text/html" title="I created an Youtube channel to memory my life" /><published>2024-12-26T22:01:00+00:00</published><updated>2024-12-26T22:01:00+00:00</updated><id>https://chaoyi-z.github.io/blog/2024/%20My%20you%20tube%20channel</id><content type="html" xml:base="https://chaoyi-z.github.io/blog/2024/My-you-tube-channel/"><![CDATA[<p>These are two travel vlogs I edited recently. (click the picture below you will be directly lead to Youtube)</p>
-
-<div class="row mt-3">
-    <div class="col-sm mt-3 mt-md-0">
-        <a href="https://youtu.be/TGYtdjSaQ04">
-            <figure>
-
-  <picture>
-    
-    <source class="responsive-img-srcset" media="(max-width: 480px)" srcset="/assets/img/Travel/2024%20Fall%20in%20VT_Screenshot-480.webp" />
-    <source class="responsive-img-srcset" media="(max-width: 800px)" srcset="/assets/img/Travel/2024%20Fall%20in%20VT_Screenshot-800.webp" />
-    <source class="responsive-img-srcset" media="(max-width: 1400px)" srcset="/assets/img/Travel/2024%20Fall%20in%20VT_Screenshot-1400.webp" />
-    
-
-    <!-- Fallback to the original file -->
-    <img src="/assets/img/Travel/2024%20Fall%20in%20VT_Screenshot.jpg" class="img-fluid rounded z-depth-1" width="auto" height="auto" data-zoomable="" onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
-
-  </picture>
-
-</figure>
-
-        </a>
-    </div>
-</div>
-
-<div class="row mt-3">
-    <div class="col-sm mt-3 mt-md-0">
-        <a href="https://youtu.be/Ve6Fc73H_X8">
-            <figure>
-
-  <picture>
-    
-    <source class="responsive-img-srcset" media="(max-width: 480px)" srcset="/assets/img/Travel/2024%20Winter%20in%20Vancouver-480.webp" />
-    <source class="responsive-img-srcset" media="(max-width: 800px)" srcset="/assets/img/Travel/2024%20Winter%20in%20Vancouver-800.webp" />
-    <source class="responsive-img-srcset" media="(max-width: 1400px)" srcset="/assets/img/Travel/2024%20Winter%20in%20Vancouver-1400.webp" />
-    
-
-    <!-- Fallback to the original file -->
-    <img src="/assets/img/Travel/2024%20Winter%20in%20Vancouver.jpg" class="img-fluid rounded z-depth-1" width="auto" height="auto" data-zoomable="" onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
-
-  </picture>
-
-</figure>
-
-        </a>
-    </div>
-</div>
-
-<p>You could find more in the future in my Youtube Channel : <a href="https://www.youtube.com/@ZhangChaoyi_Joey">https://www.youtube.com/@ZhangChaoyi_Joey</a></p>]]></content><author><name></name></author><category term="Videos" /><category term="Videos" /><summary type="html"><![CDATA[Personal youyube channel been created]]></summary></entry></feed>
+</div>]]></content><author><name></name></author><category term="Outreach" /><category term="Outreach" /><summary type="html"><![CDATA[A spring session on court with ACEing Autism, which supports children and adults with ASD through tennis]]></summary></entry></feed>
