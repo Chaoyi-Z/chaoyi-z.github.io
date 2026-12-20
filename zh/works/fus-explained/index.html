@@ -1,0 +1,702 @@
+---
+layout: page
+title: 功能超声成像是如何工作的
+description: 一篇功能超声成像的图解入门，用真实的狨猴数据，讲清从一个声脉冲到一幅脑图的全过程
+permalink: /zh/works/fus-explained/
+lang: zh
+---
+<style>
+.work-fus{
+    --ground:  #f6f7fa;
+    --surface: #ffffff;
+    --sunk:    #edf0f5;
+    --ink:     #11161f;
+    --muted:   #58627a;
+    --faint:   #8a93a6;
+    --line:    #e0e5ee;
+    --line2:   #c3cad8;
+
+    --blood:    #b02d1e;
+    --blood-bg: #fceeec;
+    --sound:    #27529f;
+    --sound-bg: #eaf0fb;
+
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --sans:  "Archivo", ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+    --mono:  "Roboto Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+html[data-theme='dark'] .work-fus{
+    --ground:  #0d1015;
+    --surface: #161b23;
+    --sunk:    #1c222c;
+    --ink:     #e6eaf1;
+    --muted:   #99a3b5;
+    --faint:   #6e788b;
+    --line:    #232a35;
+    --line2:   #39424f;
+    --blood:    #ff7f6c;
+    --blood-bg: #2a1512;
+    --sound:    #85adf5;
+    --sound-bg: #111c2f;
+  }
+.work-fus *{ box-sizing: border-box; }
+.work-fus{ background: var(--ground); color: var(--ink); font-family:inherit; font-size: 17px; line-height: 1.62; -webkit-font-smoothing: antialiased; }
+.work-fus .wrap{ max-width: 1020px; margin: 0 auto; padding: 56px 26px 100px; display: flex; flex-direction: column; gap: 52px; }
+.work-fus .prose{ max-width: 68ch; }
+.work-fus .mast{ display: flex; flex-direction: column; gap: 16px; }
+.work-fus .kicker{ font-family:SFMono-Regular,Consolas,Menlo,monospace; font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--blood); }
+.work-fus h1{ font-family:inherit; font-weight: 600; font-size: clamp(34px, 5.4vw, 54px); line-height: 1.06; letter-spacing: -.018em; margin: 0; max-width: 17ch; text-wrap: balance; }
+.work-fus .dek{ font-size: 20px; line-height: 1.55; color: var(--muted); max-width: 62ch; margin: 0; font-weight: 300; }
+.work-fus h2{ font-family:inherit; font-size: 12.5px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--faint); margin: 0 0 6px; }
+.work-fus h3{ font-family:inherit; font-weight: 600; font-size: 27px; line-height: 1.2; letter-spacing: -.012em; margin: 0; max-width: 24ch; text-wrap: balance; }
+.work-fus p{ margin: 0 0 17px; }
+.work-fus p:last-child{ margin-bottom: 0; }
+.work-fus section{ display: flex; flex-direction: column; gap: 22px; }
+.work-fus .step{ display: grid; grid-template-columns: 62px 1fr; gap: 26px; align-items: start; }
+.work-fus .step-n{ font-family:SFMono-Regular,Consolas,Menlo,monospace; font-size: 13px; color: var(--blood); padding-top: 9px; border-top: 2px solid var(--blood); letter-spacing: .04em; }
+.work-fus .step-body{ display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.work-fus strong{ font-weight: 600; }
+.work-fus em.term{ font-style: normal; font-weight: 600; color: var(--blood); }
+.work-fus em.term2{ font-style: normal; font-weight: 600; color: var(--sound); }
+.work-fus code{ font-family:SFMono-Regular,Consolas,Menlo,monospace; font-size: .86em; background: var(--sunk); padding: 1.5px 5px; border-radius: 2px; }
+.work-fus figure{ margin: 0; display: flex; flex-direction: column; gap: 11px; }
+.work-fus .shot{ background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 8px; overflow-x: auto; }
+.work-fus .shot.viewer{ background: #1b1b1b; border-color: #2b2b2b; }
+.work-fus .shot img{ display: block; width: 100%; min-width: 560px; height: auto; border-radius: 2px; }
+.work-fus .diagram{ background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 20px 18px; overflow-x: auto; }
+.work-fus .diagram svg{ display: block; width: 100%; min-width: 520px; height: auto; color: var(--ink); }
+.work-fus figcaption{ font-size: 14.5px; line-height: 1.55; color: var(--muted); max-width: 74ch; }
+.work-fus figcaption b{ font-family:inherit; font-size: 13px; font-weight: 600; color: var(--ink); }
+.work-fus .svg-lab{ font-family:inherit; font-size: 12.5px; }
+.work-fus .svg-num{ font-family:SFMono-Regular,Consolas,Menlo,monospace; font-size: 11.5px; }
+.work-fus .svg-ttl{ font-family:inherit; font-size: 13.5px; font-weight: 600; }
+.work-fus .tw{ overflow-x: auto; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); }
+.work-fus table{ border-collapse: collapse; width: 100%; min-width: 600px; font-family:inherit; font-size: 14.5px; }
+.work-fus th, .work-fus td{ padding: 13px 17px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.work-fus thead th{ font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); font-weight: 600; border-bottom: 1px solid var(--line2); }
+.work-fus thead th.b{ color: var(--sound); }
+.work-fus thead th.d{ color: var(--blood); }
+.work-fus tbody th{ font-weight: 500; color: var(--muted); font-size: 13.5px; width: 22%; }
+.work-fus tbody tr:last-child th, .work-fus tbody tr:last-child td{ border-bottom: none; }
+.work-fus .key{ border-left: 3px solid var(--blood); background: var(--blood-bg); padding: 18px 22px; border-radius: 0 3px 3px 0; font-size: 18px; line-height: 1.5; }
+.work-fus .key b{ font-weight: 600; }
+.work-fus .strip{ display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.work-fus .strip div{ background: var(--surface); padding: 13px 15px; display: flex; flex-direction: column; gap: 3px; }
+.work-fus .strip .l{ font-family:inherit; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); }
+.work-fus .strip .v{ font-family:SFMono-Regular,Consolas,Menlo,monospace; font-size: 15px; font-variant-numeric: tabular-nums; }
+.work-fus footer{ border-top: 1px solid var(--line); padding-top: 20px; font-family:inherit; font-size: 13px; color: var(--faint); line-height: 1.65; }
+.work-fus .refs{ margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 11px; font-family:inherit; font-size: 14px; color: var(--muted); line-height: 1.55; }
+.work-fus .refs li::marker{ color: var(--faint); font-family:SFMono-Regular,Consolas,Menlo,monospace; font-size: 12.5px; }
+.work-fus .refs a{ color: var(--sound); text-decoration: none; }
+.work-fus .refs a:hover{ text-decoration: underline; }
+@media (max-width: 760px){
+.work-fus .step{ grid-template-columns: 1fr; gap: 10px; }
+.work-fus .step-n{ border-top: none; padding-top: 0; }
+.work-fus .wrap{ padding: 38px 18px 72px; gap: 42px; }
+.work-fus{ font-size: 16px; }
+}
+.work-fus, html[data-theme='dark'] .work-fus{--ground:var(--global-bg-color);--surface:var(--global-card-bg-color);--ink:var(--global-text-color);--muted:var(--global-text-color-light);--faint:var(--global-text-color-light);--line:var(--global-divider-color);--line2:var(--global-divider-color);--sunk:rgba(130,130,130,.10);}
+.work-fus{background:none;font-size:inherit;line-height:inherit;}
+.work-fus .wrap{max-width:none;padding:0 0 2rem;gap:2.6rem;}
+.work-fus .dek{font-size:1.1rem;max-width:none;}
+</style>
+<div class="work-fus">
+<div class="wrap">
+
+  <header class="mast">
+
+    <p class="dek">
+      它拍的不是神经元，而是血液。只是它拍得足够快、足够灵敏，血液的变化就能告诉你神经元刚刚在哪里放过电。
+      这篇文章把整条链路从头讲一遍：从一个声脉冲，到一幅脑图。用到的都是真实数据，
+      来自我在 MIT 为行为状态下的狨猴搭建的三维 fUS 平台。
+    </p>
+  </header>
+
+  <figure>
+    <div class="shot">
+      <img src="/works/fus-explained/fus_image.png" alt="一幅狨猴皮层的冠状面功率多普勒图像，已用掩膜只保留脑内部分：中线处是上矢状窦，两侧可见穿通小动脉呈扇形向下伸入皮层。">
+    </div>
+    <figcaption>
+      <b>这就是一幅功能超声图像。</b>它不是在解剖图上叠画了血管，图中每一根亮线<em>本身就是</em>血液，
+      亮度代表这个体素里有多少血液在流动。图像已用掩膜只保留脑内部分：超声同样会拍到颅骨外的头皮和肌肉，
+      它们在原始图像的边缘非常亮，但与本文无关。下面要讲的，就是一个声脉冲如何变成这幅图，
+      而这幅图又如何变成对脑活动的测量。
+    </figcaption>
+  </figure>
+
+  <section class="prose">
+    <h2>前提</h2>
+    <h3>为什么血液可以用来间接反映神经活动</h3>
+    <p>
+      当一小块脑区变得更活跃时，它需要更多的氧和葡萄糖。一两秒之内，局部血管就会扩张，
+      把更多的血液送到这里。这就是<em class="term">神经血管耦合</em>，fMRI 依靠的也是同一个现象。
+      只要随时间测量局部的血容量，就得到了一个间接但可靠的读数，告诉你大脑在何时、何处工作。
+    </p>
+    <p>
+      超声很适合做这件事。声波能穿过软组织，遇到什么都会反射。最关键的一点是：
+      <em>运动着的</em>红细胞产生的回波，每一帧都不一样，而静止组织的回波不会这样变化。
+      整个技术就建立在把这两者分开之上。
+    </p>
+  </section>
+
+  <section>
+    <h2>第一步</h2>
+    <div class="step">
+      <div class="step-n">01</div>
+      <div class="step-body">
+        <h3>脉冲发出去，回波传回来，到达时间给出深度</h3>
+        <div class="prose">
+          <p>
+            探头发出一个极短的声脉冲，然后开始接收。声音在组织中的传播速度约为
+            <strong>1540 m/s</strong>，所以回波到得越晚，说明它来自越深的地方：
+            每厘米深度对应往返 13 微秒。一次发射得到一条“亮度随深度变化”的线；
+            一排阵元就得到一整个成像平面。
+          </p>
+          <p>
+            超声图像说到底就是这么一回事：<strong>一张地图，记录组织中每一点把声波反射回来的强弱。</strong>
+          </p>
+        </div>
+
+        <figure>
+          <div class="diagram">
+            <svg viewBox="0 0 700 250" role="img" aria-label="探头发出一个脉冲；浅处和深处两个反射体的回波在不同时刻返回，在回波曲线上形成对应不同深度的两个峰。">
+              <defs>
+                <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <polygon points="0,0 10,5 0,10" fill="currentColor"></polygon>
+                </marker>
+                <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <polygon points="0,0 10,5 0,10" fill="var(--sound)"></polygon>
+                </marker>
+              </defs>
+
+              <text x="0" y="14" class="svg-ttl" fill="currentColor">脉冲发出，回波返回</text>
+
+              <rect x="40" y="34" width="150" height="20" rx="3" fill="var(--sound-bg)" stroke="var(--sound)" stroke-width="1.5"></rect>
+              <text x="115" y="48" class="svg-lab" fill="var(--sound)" text-anchor="middle">探头</text>
+
+              <line x1="78" y1="54" x2="78" y2="108" stroke="var(--sound)" stroke-width="1.5" marker-end="url(#arb)"></line>
+              <line x1="152" y1="108" x2="152" y2="58" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"></line>
+              <line x1="60" y1="110" x2="170" y2="110" stroke="currentColor" stroke-width="2.5"></line>
+              <text x="182" y="114" class="svg-lab" fill="currentColor">7 mm 处的反射体</text>
+              <text x="182" y="130" class="svg-num" fill="var(--muted)">回波 9.1 µs 到达</text>
+
+              <line x1="78" y1="112" x2="78" y2="186" stroke="var(--sound)" stroke-width="1.5" marker-end="url(#arb)"></line>
+              <line x1="152" y1="186" x2="152" y2="116" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"></line>
+              <line x1="60" y1="188" x2="170" y2="188" stroke="currentColor" stroke-width="2.5"></line>
+              <text x="182" y="192" class="svg-lab" fill="currentColor">14 mm 处的反射体</text>
+              <text x="182" y="208" class="svg-num" fill="var(--muted)">回波 18.2 µs 到达</text>
+
+              <line x1="400" y1="34" x2="400" y2="215" stroke="var(--line2)" stroke-width="1"></line>
+              <text x="420" y="14" class="svg-ttl" fill="currentColor">阵元“听”到的信号</text>
+              <line x1="440" y1="215" x2="680" y2="215" stroke="currentColor" stroke-width="1.2"></line>
+              <text x="560" y="236" class="svg-lab" fill="var(--muted)" text-anchor="middle">发射后的时间 →</text>
+              <line x1="440" y1="215" x2="440" y2="40" stroke="currentColor" stroke-width="1.2"></line>
+              <text x="432" y="46" class="svg-lab" fill="var(--muted)" text-anchor="end">回波</text>
+
+              <polyline points="440,215 496,215 500,150 504,215 560,215 564,120 568,215 680,215"
+                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></polyline>
+              <text x="500" y="142" class="svg-num" fill="var(--muted)" text-anchor="middle">7 mm</text>
+              <text x="564" y="112" class="svg-num" fill="var(--muted)" text-anchor="middle">14 mm</text>
+            </svg>
+          </div>
+          <figcaption>
+            深度完全由到达时间推算出来。没有任何机械聚焦，也没有任何部件在动：探头保持不动，剩下的交给时钟。
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>第二步</h2>
+    <div class="step">
+      <div class="step-n">02</div>
+      <div class="step-body">
+        <h3>平面波让成像快到足以派上用场</h3>
+        <div class="prose">
+          <p>
+            传统超声是一条线一条线地拼出图像：把声束聚焦到一条线上，接收，移到下一条，如此重复约 128 次。
+            也就是每帧要发射 128 次，帧率上限大约是每秒 50 帧。要捕捉血流带来的那些细微而快速的波动，这实在太慢了。
+          </p>
+          <p>
+            <em class="term">超快成像</em>干脆放弃了发射聚焦。发出一个平直的波前，一次照亮整个视野，
+            单次发射就能得到一整幅图像，每秒可达数千帧。代价是不聚焦的发射成像质量很差。
+            解决办法是<em class="term">相干复合</em>：快速连续地发射几个不同倾角的平面波，
+            再把各自重建出的图像相加，相当于在视野中每一点同时合成出了聚焦。
+          </p>
+          <p>
+            在本文用到的狨猴扫描中，具体参数是：<strong>11 个倾斜平面波，角度覆盖 ±10°</strong>，
+            合成为一帧，<strong>每秒重复 500 次</strong>。
+          </p>
+        </div>
+
+        <figure>
+          <div class="diagram">
+            <svg viewBox="0 0 700 260" role="img" aria-label="左：聚焦成像每条线用一束窄声束，每帧需要 128 次发射。右：平面波复合用 11 个倾斜波前照亮整个视野，11 次发射得到一帧。">
+              <text x="0" y="14" class="svg-ttl" fill="var(--muted)">聚焦发射，逐线扫描</text>
+              <rect x="20" y="34" width="280" height="18" rx="3" fill="var(--sunk)" stroke="var(--line2)" stroke-width="1.3"></rect>
+              <path d="M150 52 L128 200 L172 200 Z" fill="var(--sound-bg)" stroke="var(--sound)" stroke-width="1.4"></path>
+              <line x1="60" y1="56" x2="60" y2="196" stroke="var(--line2)" stroke-width="1" stroke-dasharray="3 4"></line>
+              <line x1="105" y1="56" x2="105" y2="196" stroke="var(--line2)" stroke-width="1" stroke-dasharray="3 4"></line>
+              <line x1="215" y1="56" x2="215" y2="196" stroke="var(--line2)" stroke-width="1" stroke-dasharray="3 4"></line>
+              <line x1="260" y1="56" x2="260" y2="196" stroke="var(--line2)" stroke-width="1" stroke-dasharray="3 4"></line>
+              <text x="160" y="222" class="svg-num" fill="var(--muted)">128 次发射 → 1 帧</text>
+              <text x="160" y="242" class="svg-num" fill="var(--muted)">≈ 50 帧 / s</text>
+
+              <line x1="350" y1="20" x2="350" y2="250" stroke="var(--line2)" stroke-width="1"></line>
+
+              <text x="382" y="14" class="svg-ttl" fill="var(--blood)">平面波，相干复合</text>
+              <rect x="382" y="34" width="280" height="18" rx="3" fill="var(--blood-bg)" stroke="var(--blood)" stroke-width="1.3"></rect>
+              <path d="M382 52 L662 52 L662 200 L382 200 Z" fill="var(--blood-bg)" opacity=".45"></path>
+              <line x1="392" y1="78" x2="652" y2="98" stroke="var(--blood)" stroke-width="1.6"></line>
+              <line x1="392" y1="130" x2="652" y2="130" stroke="var(--blood)" stroke-width="1.6"></line>
+              <line x1="392" y1="192" x2="652" y2="172" stroke="var(--blood)" stroke-width="1.6"></line>
+              <text x="522" y="222" class="svg-num" fill="var(--blood)" text-anchor="middle">11 次发射 → 1 帧</text>
+              <text x="522" y="242" class="svg-num" fill="var(--blood)" text-anchor="middle">500 帧 / s</text>
+            </svg>
+          </div>
+          <figcaption>
+            全部差别就在于一次发射能换来什么。把平直的波前倾斜几个角度再相干叠加，
+            就把放弃发射聚焦所损失的图像质量找了回来。
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>第三步 · 最关键的区别</h2>
+    <div class="step">
+      <div class="step-n">03</div>
+      <div class="step-body">
+        <h3>B 模式看的是一帧，多普勒看的是帧与帧之间的差别</h3>
+        <div class="prose">
+          <p>
+            这是最容易被弄混的一个区别，其实比听上去简单。
+          </p>
+          <p>
+            <em class="term2">B 模式</em>即“亮度模式”（brightness mode），就是大家在临床检查中熟悉的那种灰度解剖图像。
+            取<strong>单独一帧</strong>里每一点的回波幅度，显示出来即可。它显示的是结构：边界、膜、组织界面。
+            它<em>不</em>擅长显示的是血液，因为红细胞的反射比组织弱得多，返回的功率大约只有组织的千分之一。
+            在 B 模式图像里，血管通常是一个黑洞。
+          </p>
+          <p>
+            <em class="term">多普勒</em>不看任何单独一帧，而是换了一个问题：在空间中的这一点，
+            <strong>回波在几百帧里是怎样变化的？</strong>组织静止不动，所以它的回波一帧又一帧几乎完全重复。
+            血液在流动，所以它的回波很快就失去相关性。在 0.4 秒内采集 200 帧，两者就可以分开了。
+            区分它们的依据不是强弱，而是随时间变化的方式。
+          </p>
+        </div>
+
+        <div class="key">
+          <b>一句话概括：</b>B 模式测的是<em>一个点反射得有多强</em>，
+          多普勒测的是<em>一个点变化得有多快</em>。血液在前者眼里看不见，在后者眼里一目了然。
+        </div>
+
+        <figure>
+          <div class="diagram">
+            <svg viewBox="0 0 700 300" role="img" aria-label="把两百帧图像排成一个空间乘时间的矩阵，用 SVD 分解；最前面的几个分量强而变化缓慢，属于组织，被丢弃；剩下弱而变化迅速的部分是血流，予以保留，再平方并取平均，得到一个功率多普勒值。">
+              <defs>
+                <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <polygon points="0,0 10,5 0,10" fill="currentColor"></polygon>
+                </marker>
+              </defs>
+
+              <rect x="14" y="60" width="74" height="62" rx="2" fill="var(--sunk)" stroke="var(--line2)" stroke-width="1.2"></rect>
+              <rect x="22" y="52" width="74" height="62" rx="2" fill="var(--sunk)" stroke="var(--line2)" stroke-width="1.2"></rect>
+              <rect x="30" y="44" width="74" height="62" rx="2" fill="var(--surface)" stroke="currentColor" stroke-width="1.4"></rect>
+              <text x="67" y="78" class="svg-lab" fill="currentColor" text-anchor="middle">200</text>
+              <text x="67" y="94" class="svg-lab" fill="currentColor" text-anchor="middle">帧</text>
+              <text x="59" y="140" class="svg-num" fill="var(--muted)" text-anchor="middle">500 Hz，0.4 s</text>
+
+              <line x1="112" y1="82" x2="152" y2="82" stroke="currentColor" stroke-width="1.4" marker-end="url(#ar2)"></line>
+
+              <rect x="158" y="48" width="96" height="68" rx="2" fill="var(--surface)" stroke="currentColor" stroke-width="1.4"></rect>
+              <text x="206" y="76" class="svg-lab" fill="currentColor" text-anchor="middle">空间 × 时间</text>
+              <text x="206" y="92" class="svg-lab" fill="currentColor" text-anchor="middle">矩阵的</text>
+              <text x="206" y="108" class="svg-lab" fill="currentColor" text-anchor="middle">SVD 分解</text>
+
+              <path d="M260 70 L292 70 L292 42" fill="none" stroke="var(--sound)" stroke-width="1.4" marker-end="url(#ar2)" style="color: var(--sound)"></path>
+              <path d="M260 96 L292 96 L292 190" fill="none" stroke="var(--blood)" stroke-width="1.4" marker-end="url(#ar2)" style="color: var(--blood)"></path>
+
+              <rect x="302" y="16" width="250" height="66" rx="2" fill="var(--sound-bg)" stroke="var(--sound)" stroke-width="1.3"></rect>
+              <text x="316" y="36" class="svg-lab" fill="var(--sound)">组织：最前面的几个分量</text>
+              <polyline points="316,62 336,50 356,44 376,50 396,62 416,74 436,80 456,74 476,62"
+                        fill="none" stroke="var(--sound)" stroke-width="2"></polyline>
+              <text x="470" y="70" class="svg-num" fill="var(--sound)">强而慢</text>
+              <text x="566" y="46" class="svg-lab" fill="var(--sound)">丢弃</text>
+              <line x1="556" y1="41" x2="556" y2="57" stroke="var(--sound)" stroke-width="1.2"></line>
+
+              <rect x="302" y="160" width="250" height="66" rx="2" fill="var(--blood-bg)" stroke="var(--blood)" stroke-width="1.3"></rect>
+              <text x="316" y="180" class="svg-lab" fill="var(--blood)">血流：剩下的全部</text>
+              <polyline points="316,200 324,193 332,200 340,207 348,200 356,193 364,200 372,207 380,200 388,193 396,200 404,207 412,200 420,193 428,200 436,207 444,200 452,193 460,200 468,207 476,200"
+                        fill="none" stroke="var(--blood)" stroke-width="2"></polyline>
+              <text x="486" y="204" class="svg-num" fill="var(--blood)">弱而快</text>
+              <text x="566" y="190" class="svg-lab" fill="var(--blood)">保留</text>
+              <line x1="556" y1="185" x2="556" y2="201" stroke="var(--blood)" stroke-width="1.2"></line>
+
+              <path d="M600 193 L636 193" fill="none" stroke="var(--blood)" stroke-width="1.4" marker-end="url(#ar2)" style="color: var(--blood)"></path>
+              <text x="644" y="180" class="svg-lab" fill="currentColor">平方</text>
+              <text x="644" y="196" class="svg-lab" fill="currentColor">再平均</text>
+              <text x="644" y="216" class="svg-num" fill="var(--blood)">= 体素值</text>
+
+              <text x="0" y="290" class="svg-num" fill="var(--faint)">组织回波强，但空间上相干，因此集中在最前面的几个奇异分量里；血流回波弱，但不相干，因此留在余下的部分。</text>
+            </svg>
+          </div>
+          <figcaption>
+            <b>杂波滤波是整个方法的核心。</b>组织回波比血液回波强一千倍左右，必须先把它去掉，血液才看得见。
+            早期的系统只在时间上做一个简单的高通滤波，这样会把最慢、也最有意思的血流一并滤掉。
+            现代 fUS 改为对空间-时间矩阵做分解，丢弃那些在空间上相干的分量，而组织运动正是这种样子。
+            fUS 之所以能看到小血管，主要就得益于这一改变。
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>B 模式与多普勒对比</h2>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col" class="b">B 模式</th>
+            <th scope="col" class="d">多普勒 / fUS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">输入</th>
+            <td>一帧</td>
+            <td>连续的几百帧</td>
+          </tr>
+          <tr>
+            <th scope="row">测量的量</th>
+            <td>每一点的回波强度</td>
+            <td>每一点的回波变化得有多快</td>
+          </tr>
+          <tr>
+            <th scope="row">显示的内容</th>
+            <td>组织结构、边界、颅骨</td>
+            <td>流动的血液，除此之外什么都没有</td>
+          </tr>
+          <tr>
+            <th scope="row">血液的样子</th>
+            <td>一个黑洞，因为红细胞几乎不反射</td>
+            <td>全部信号</td>
+          </tr>
+          <tr>
+            <th scope="row">成像所需时间</th>
+            <td>微秒量级</td>
+            <td>本文的扫描中为 0.4 s，由帧组长度决定</td>
+          </tr>
+          <tr>
+            <th scope="row">在这里的用途</th>
+            <td>摆放探头、检查耦合</td>
+            <td>研究中的每一项测量</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="prose" style="color: var(--muted); font-size: 15.5px;">
+      实际操作中还有一个值得知道的细节：两种模式甚至不必使用同一个发射频率。
+      在本文的一次狨猴扫描中，多普勒的发射频率是 12.5 MHz，而 B 模式是 15.625 MHz。
+      所以如果只给这次扫描报一个“探头频率”，那就错了。
+    </p>
+  </section>
+
+  <section class="prose">
+    <h2>关于两种多普勒</h2>
+    <h3>是功率多普勒，不是速度多普勒</h3>
+    <p>
+      “多普勒”其实包含两种不同的输出，而 fUS 说的几乎总是第一种：
+    </p>
+    <p>
+      <strong>功率多普勒</strong>取的是杂波滤波之后剩余的能量。它正比于体素内<em>有多少流动的血液</em>，
+      大致就是血容量。它不含方向，也不含速度，对声束与血管之间的夹角相对不敏感。
+      本页上的每一幅图像显示的都是它。
+    </p>
+    <p>
+      <strong>彩色多普勒（速度多普勒）</strong>取的则是平均频移，给出速度和方向，
+      也就是血流是朝向探头还是背离探头。临床超声仪上叠加的红色和蓝色就是它。
+      它更依赖角度，噪声也更大，在这个项目里只出现在少数几幅专门的速度图中。
+    </p>
+  </section>
+
+  <section>
+    <h2>第四步</h2>
+    <div class="step">
+      <div class="step-n">04</div>
+      <div class="step-body">
+        <h3>把测量重复下去，就得到了功能信号</h3>
+        <div class="prose">
+          <p>
+            一幅功率多普勒图像是一张血管造影图，也就是血管系统的一张照片。
+            每隔几百毫秒拍一幅，连续拍上几分钟，每个体素就有了一条<strong>时间曲线</strong>，
+            一秒一秒地记录这一小块脑组织里有多少血液。当动物看到、听到或做了什么，
+            相关脑区里的体素会在一两秒内升高百分之几。
+          </p>
+          <p>
+            这就是功能测量。它和 fMRI 走的是同一步逻辑，只是对比机制不同：
+            fUS 直接测量血<em>容量</em>，而不是血氧水平，空间尺度更精细，响应也更快。
+          </p>
+        </div>
+
+        <figure>
+          <div class="shot">
+            <img src="/works/fus-explained/fus_signal.png" alt="一个冠状面上标出了三个体素，以及它们在两分钟时间窗内的功率多普勒时间曲线：血管体素和皮层体素有百分之几的波动，并且有可见的结构；而脑表面之上的那个体素只有低水平的噪声。">
+          </div>
+          <figcaption>
+            <b>真实的曲线，没有滤波，也没有平均。</b>血管体素和皮层体素各自围绕自己的均值波动百分之几，
+            而且这种波动有可见的结构，不像噪声。这就是自发的血流动力学活动。
+            第三个体素位于脑表面之上一点：它的均值是 72，而血管体素是 7552，那里根本没有东西可测。
+            阴影条带标出的是因运动伪影而做了插值的时间段。
+            由刺激引起的响应，会表现为前两条曲线出现一致的升高，并且在多次重复中与刺激时间锁定。
+            下一节做的正是这件事。
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>一个完整的例子</h2>
+    <div class="step">
+      <div class="step-n">·</div>
+      <div class="step-body">
+        <h3>一次真实的记录：从原始图像帧到激活图</h3>
+        <div class="prose">
+          <p>
+            把上面讲的全部内容，从头到尾用在一次实验上：一只狨猴的一个冠状面，
+            十二分钟内给了十次奖励，采样率为每秒 3.84 个容积。
+            文件是 4.3 GB 的功率多普勒图像帧。每一帧都先做了运动校正，平移回对齐的位置。
+            这次实验中动物最多移动了 23 个像素，约 0.4 mm，和分辨率本身在同一个量级。
+          </p>
+        </div>
+
+        <figure>
+          <div class="shot">
+            <img src="/works/fus-explained/mkfus_demo.png" alt="四个子图：平均功率多普勒血管图；一个脑区在整次实验中的原始信号，并标出了奖励时刻；按试次平均后的响应，显示出小幅升高；以及整个平面上奖励后信号变化的分布图。">
+          </div>
+          <figcaption>
+            <b>重点在 b 图。</b>这是响应最强的那个区域的原始信号，每一次奖励都标了出来，但肉眼什么也看不出。
+            只有把同一个区域在十次奖励上做了平均之后（c 图），才出现了一点升高，幅度是
+            <strong>+2.5% ± 1.8</strong>，单凭这个数字在统计上并不令人信服。
+            未经修饰的真实功能超声数据，就是这个样子。
+          </figcaption>
+        </figure>
+
+        <div class="prose">
+          <p>
+            在得到这张图的过程中，有三件事出了问题。这三件事都是常见的陷阱，
+            在你相信任何人的激活图（包括你自己的）之前，都值得先了解。
+          </p>
+        </div>
+
+        <div class="tw">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">陷阱</th>
+                <th scope="col">在这里造成了什么</th>
+                <th scope="col">解决办法</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">没有校正运动</th>
+                <td>整次实验中动物最多移动了 23 个像素。此外，有 18% 的帧被这次实验自己的质量控制标记为坏帧，
+                  而且<strong>最亮的那些帧无一例外都在其中</strong>。如果留着它们，真实信号会被完全淹没。</td>
+                <td>先把每一帧平移回对齐的位置，再对无法挽救的帧做插值。这两步都要在其他任何处理之前完成。</td>
+              </tr>
+              <tr>
+                <th scope="row">除以接近零的基线</th>
+                <td>算百分比变化需要一个分母。在很暗的像素上计算，第一遍得出了
+                  <strong>987% 的“响应”</strong>。这是算术的产物，不是生理现象。</td>
+                <td>要求基线上有真实的信号，并且用稳定的均值来归一化，而不是每个试次各自的基线。</td>
+              </tr>
+              <tr>
+                <th scope="row">按响应本身来挑选区域</th>
+                <td>在几千个带噪声的像素里取最大值，选出来的就是噪声。
+                  即使数据清理之后，手工挑出的那个点读数仍然偏高。</td>
+                <td>按解剖结构来划定区域，与数据无关。在这次实验中这样做，得到的是
+                  <strong>1–4%</strong>，这才是实事求是的数字。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose">
+          <p style="margin-top: 17px;">
+            这些问题都不是超声独有的。这就是 fMRI 领域花了很多年才学会控制的那种循环论证。
+            fUS 的特殊之处在于伪影有多强：探头架在一只会动的动物头上，
+            一次短暂的动作引起的回波功率变化，可以超过任何脑活动所能引起的变化。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>第五步</h2>
+    <div class="step">
+      <div class="step-n">05</div>
+      <div class="step-body">
+        <h3>从一个平面到一个三维容积</h3>
+        <div class="prose">
+          <p>
+            线阵探头一次只能成像一个平面。要得到三维容积有两种办法，这个项目里两种数据都有。
+          </p>
+          <p>
+            较早的做法是<strong>用电机带着探头平移</strong>，每停一处拍一个平面。
+            这样可以在很宽的视野内得到质量极好的面内图像，但各个平面是在不同时刻采集的，
+            所以得到的“容积”其实是一幅拼图，而不是一张快照。用来看解剖没有问题，用来看快速的功能事件就不方便了。
+          </p>
+          <p>
+            较新的做法是使用<strong>矩阵阵列探头</strong>，在两个横向方向上都做电子偏转，
+            每零点几秒就能采到一个真正的三维容积。代价是视野：这里的三维探头覆盖 10 × 10 mm，
+            而线阵探头的宽度是 21 mm。
+          </p>
+        </div>
+
+        <figure>
+          <div class="diagram">
+            <svg viewBox="0 0 700 230" role="img" aria-label="左：线阵探头由电机带动逐步移动，在 81 秒内一个接一个地采集 51 个平面。右：矩阵阵列探头通过电子方式每 0.6 秒采集一整个容积。">
+              <defs>
+                <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <polygon points="0,0 10,5 0,10" fill="currentColor"></polygon>
+                </marker>
+              </defs>
+              <text x="0" y="14" class="svg-ttl" fill="var(--muted)">电机步进扫描</text>
+              <rect x="24" y="40" width="86" height="14" rx="2" fill="var(--sunk)" stroke="var(--line2)" stroke-width="1.2"></rect>
+              <line x1="24" y1="30" x2="250" y2="30" stroke="currentColor" stroke-width="1.2" marker-end="url(#ar3)"></line>
+              <text x="137" y="22" class="svg-num" fill="var(--muted)" text-anchor="middle">步距 0.200 mm</text>
+              <g stroke="var(--sound)" stroke-width="1.3" fill="var(--sound-bg)" opacity=".9">
+                <rect x="30" y="66" width="70" height="96" rx="2"></rect>
+                <rect x="58" y="72" width="70" height="96" rx="2"></rect>
+                <rect x="86" y="78" width="70" height="96" rx="2"></rect>
+                <rect x="114" y="84" width="70" height="96" rx="2"></rect>
+                <rect x="142" y="90" width="70" height="96" rx="2"></rect>
+              </g>
+              <text x="137" y="196" class="svg-num" fill="var(--muted)" text-anchor="middle">51 个平面，逐个采集</text>
+              <text x="137" y="214" class="svg-num" fill="var(--muted)" text-anchor="middle">一个容积需 81.6 s</text>
+
+              <line x1="350" y1="10" x2="350" y2="222" stroke="var(--line2)" stroke-width="1"></line>
+
+              <text x="388" y="14" class="svg-ttl" fill="var(--blood)">矩阵阵列探头</text>
+              <rect x="416" y="40" width="120" height="14" rx="2" fill="var(--blood-bg)" stroke="var(--blood)" stroke-width="1.3"></rect>
+              <path d="M416 66 L536 66 L600 104 L480 104 Z" fill="var(--blood-bg)" stroke="var(--blood)" stroke-width="1.3"></path>
+              <path d="M416 66 L416 158 L480 196 L480 104 Z" fill="var(--blood-bg)" stroke="var(--blood)" stroke-width="1.3" opacity=".75"></path>
+              <path d="M480 104 L600 104 L600 196 L480 196 Z" fill="var(--blood-bg)" stroke="var(--blood)" stroke-width="1.3" opacity=".55"></path>
+              <text x="508" y="214" class="svg-num" fill="var(--blood)" text-anchor="middle">整个容积一次采集，每 0.6 s 一个</text>
+            </svg>
+          </div>
+          <figcaption>
+            对功能成像来说，真正要紧的差别是<em>同时性</em>：在左边，第 51 个平面比第 1 个平面晚了一分多钟才拍到。
+          </figcaption>
+        </figure>
+
+        <figure>
+          <div class="shot viewer">
+            <img src="/works/fus-explained/fus_4d.gif" alt="一段真实的四维功能超声采集动画：同一个 10 × 10 × 14 毫米容积的冠状面、矢状面和水平面在 150 个容积中同步更新，下方的光标在全容积平均信号曲线上指示当前位置。">
+          </div>
+          <figcaption>
+            <b>4D 实际看起来是什么样。</b>同一个容积沿三个方向切开，三个切面同步更新。
+            这是因为三个平面都来自同一次电子偏转采集，而不是分别扫描得到的。
+            这是完整的 10 × 10 × 14 mm 容积，没有任何裁剪，取自一次 16.7 分钟的实验，每 0.4 s 采集一个容积。
+            所有帧的对比度都是固定的，所以亮度的变化是真实信号，而不是自动缩放的结果。
+            下方曲线中缓慢的起伏（长达几十秒，幅度达百分之几十）是血流动力学活动，不是噪声。
+            动画显示的是五个容积的滑动平均，每次前进一个容积，
+            因为单独一个容积太稀疏，只有最亮的血管留得下来。这也正是功能测量需要做平均的原因。
+          </figcaption>
+        </figure>
+
+        <figure>
+          <div class="shot viewer" style="display: flex; justify-content: center;">
+            <img src="/works/fus-explained/fus_4d_rotate.gif" style="min-width: 0; max-width: 620px;"
+                 alt="狨猴血管系统的最大强度投影旋转动画，旋转一整圈，显示脑表面的血管以及由它们向下伸入皮层的小动脉。">
+          </div>
+          <figcaption>
+            <b>同一份数据，转一圈来看。</b>这是整个 10 × 10 × 14 mm 容积的最大强度投影，旋转了一整圈。
+            三维成像带来的好处就在这里：沿皮层表面走行的血管，和由它们向下伸入组织的小动脉，
+            是一棵连在一起的三维血管树，而不是一叠互不相干的图片。
+            它由 300 个容积的均值生成，所以是在能达到的最佳信噪比下展示解剖结构。
+            而<em>功能</em>是这一解剖结构随时间的变化，也就是上面那段动画所显示的内容。
+            四角的括号标出了采集容积的真实边界，彩色箭头标出了解剖学方向轴；
+            两者都由对数据做重采样的同一个旋转计算得出，所以与数据完全同步。
+            容积没有填满它自己的方框，是因为信号随深度衰减：
+            下方那片空白是超声到不了的地方，并不是那里没有脑组织。
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>这些图像背后的参数</h2>
+    <div class="strip">
+      <div><span class="l">发射频率</span><span class="v">12.5 MHz</span></div>
+      <div><span class="l">波长</span><span class="v">0.123 mm</span></div>
+      <div><span class="l">脉冲</span><span class="v">2 个周期</span></div>
+      <div><span class="l">复合</span><span class="v">11 × ±10°</span></div>
+      <div><span class="l">帧率</span><span class="v">500 Hz</span></div>
+      <div><span class="l">帧组长度</span><span class="v">200 帧</span></div>
+      <div><span class="l">每幅图像</span><span class="v">0.4 s</span></div>
+      <div><span class="l">体素</span><span class="v">0.11 mm</span></div>
+    </div>
+    <p class="prose" style="color: var(--muted); font-size: 15.5px;">
+      给准备把这些数字抄下来的人提个醒：<strong>体素大小不等于分辨率。</strong>
+      体素是图像采样的精细程度，是重建时做出的选择。
+      分辨率是两根血管靠得多近还能分辨开，由波长、孔径和复合角度决定。
+      两者可以相差好几倍，而垂直于成像平面的那个方向永远是三个方向里最差的。
+    </p>
+  </section>
+
+  <section class="prose">
+    <h2>它擅长什么，不擅长什么</h2>
+    <h3>实事求是地说说取舍</h3>
+    <p>
+      <strong>频率越高，分辨率越好，但穿透深度越浅。</strong>衰减随频率升高而增大，
+      所以 15 MHz 的探头比 12 MHz 的能分辨更细的结构，但要牺牲穿透深度。
+      在上面的图像中，大约 7 mm 以下信号逐渐变弱，就是衰减造成的：解剖结构还在那里，只是声波到不了了。
+    </p>
+    <p>
+      <strong>骨头对超声几乎是不透明的。</strong>这是实际应用中最核心的限制：
+      fUS 一般需要磨薄颅骨、开颅窗，或者选择颅骨足够薄、声波可以直接穿过的物种和年龄。
+      这也是为什么这项技术先在啮齿类动物、新生儿和人类术中成像里站稳了脚跟，之后才用到成年非人灵长类上。
+    </p>
+    <p>
+      <strong>作为交换</strong>，你得到的是其他任何功能成像手段都无法同时提供的一组特性：
+      约 100 微米的空间尺度、亚秒级的时间分辨率、直接反映血容量的对比、便携的硬件，
+      以及可以用于清醒、行为状态下的动物。
+    </p>
+  </section>
+
+  <section class="prose">
+    <h2>参考文献</h2>
+    <ol class="refs">
+      <li id="ref1">Macé, E., Montaldo, G., Cohen, I., Baulac, M., Fink, M., &amp; Tanter, M. (2011). Functional ultrasound imaging of the brain. <em>Nature Methods</em>, 8(8), 662–664. <a href="https://doi.org/10.1038/nmeth.1641">doi:10.1038/nmeth.1641</a></li>
+      <li id="ref2">Montaldo, G., Tanter, M., Bercoff, J., Benech, N., &amp; Fink, M. (2009). Coherent plane-wave compounding for very high frame rate ultrasonography and transient elastography. <em>IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency Control</em>, 56(3), 489–506. <a href="https://doi.org/10.1109/TUFFC.2009.1067">doi:10.1109/TUFFC.2009.1067</a></li>
+      <li id="ref3">Demené, C., Deffieux, T., Pernot, M., et al. (2015). Spatiotemporal clutter filtering of ultrafast ultrasound data highly increases Doppler and fUltrasound sensitivity. <em>IEEE Transactions on Medical Imaging</em>, 34(11), 2271–2285. <a href="https://doi.org/10.1109/TMI.2015.2428634">doi:10.1109/TMI.2015.2428634</a></li>
+      <li id="ref4">Rabut, C., Correia, M., Finel, V., et al. (2019). 4D functional ultrasound imaging of whole-brain activity in rodents. <em>Nature Methods</em>, 16, 994–997. <a href="https://doi.org/10.1038/s41592-019-0572-y">doi:10.1038/s41592-019-0572-y</a></li>
+      <li id="ref5">Dizeux, A., Gesnik, M., Ahnine, H., et al. (2019). Functional ultrasound imaging of the brain reveals propagation of task-related brain activity in behaving primates. <em>Nature Communications</em>, 10, 1400. <a href="https://doi.org/10.1038/s41467-019-09349-w">doi:10.1038/s41467-019-09349-w</a></li>
+      <li id="ref6">Blaize, K., Arcizet, F., Gesnik, M., et al. (2020). Functional ultrasound imaging of deep visual cortex in awake nonhuman primates. <em>PNAS</em>, 117(25), 14453–14463. <a href="https://doi.org/10.1073/pnas.1916787117">doi:10.1073/pnas.1916787117</a></li>
+    </ol>
+  </section>
+
+  <footer>
+    所有图像都是真实的狨猴数据，采集自我们在 MIT 麦戈文脑研究所
+    <a href="https://fenglaboratory.org/" style="color: inherit;">冯国平实验室</a>搭建的三维 fUS 平台。
+    开篇的那个平面来自 15.625 MHz 线阵探头（冠状面 AP 30，选它是因为它没有气泡回波，
+    而该容积中最亮的那一层被气泡回波破坏了）。时间曲线和完整例子用的都是 MKFUS.nii，
+    这是一次 512 x 755 x 2761 的单平面奖励实验，采样率 3.84 Hz，
+    按该次实验自带的配准结果逐帧做了运动校正，重现其校正后均值的相关系数为 r = 0.994。
+    两幅三维图来自 Birx · 052826 Live-social：80 x 80 x 114 个体素，2500 个容积，每 0.4 s 一个。
+    采集参数均读取自扫描仪自身的序列文件。<br>
+    本文引入的术语：神经血管耦合 · 超快成像 · 相干复合 ·
+    B 模式 · 杂波滤波 · 功率多普勒 · 帧组长度。
+  </footer>
+
+</div>
+</div>

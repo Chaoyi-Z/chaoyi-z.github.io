@@ -1,23 +1,32 @@
 <!-- _includes/projects_list.html -->
 <ul class="post-list">
   {% for project in include.projects %}
+  {%- comment -%} On Chinese pages use the card's title_zh / description_zh / redirect_zh when present {%- endcomment -%}
+  {%- assign p_title = project.title -%}
+  {%- assign p_description = project.description -%}
+  {%- assign p_redirect = project.redirect -%}
+  {%- if page.lang == 'zh' -%}
+    {%- if project.title_zh -%}{%- assign p_title = project.title_zh -%}{%- endif -%}
+    {%- if project.description_zh -%}{%- assign p_description = project.description_zh -%}{%- endif -%}
+    {%- if project.redirect_zh -%}{%- assign p_redirect = project.redirect_zh -%}{%- endif -%}
+  {%- endif %}
   <li>
     {%- if project.img -%}
     <div class="row">
       <div class="col-sm-9">
     {%- endif -%}
         <h3>
-          {%- if project.redirect -%}
-            {%- if project.redirect contains '://' -%}
-            <a class="post-title" href="{{ project.redirect }}" target="_blank" rel="noopener noreferrer">{{ project.title }}</a>
+          {%- if p_redirect -%}
+            {%- if p_redirect contains '://' -%}
+            <a class="post-title" href="{{ p_redirect }}" target="_blank" rel="noopener noreferrer">{{ p_title }}</a>
             {%- else -%}
-            <a class="post-title" href="{{ project.redirect | relative_url }}">{{ project.title }}</a>
+            <a class="post-title" href="{{ p_redirect | relative_url }}">{{ p_title }}</a>
             {%- endif -%}
           {%- else -%}
-            <span class="post-title">{{ project.title }}</span>
+            <span class="post-title">{{ p_title }}</span>
           {%- endif -%}
         </h3>
-        <p>{{ project.description }}</p>
+        <p>{{ p_description }}</p>
         {%- if project.github -%}
         <p class="post-tags">
           <a href="{{ project.github }}"><i class="fab fa-github fa-sm"></i> Code</a>

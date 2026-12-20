@@ -1,0 +1,85 @@
+# Chinese version of cv.yml (shown on /zh/cv/). Keep the two files in step.
+- title: 研究兴趣
+  type: list
+  contents:
+    - <strong>精神疾病。</strong>精神疾病源于怎样的环路层面功能异常？我们能否在灵长类的大脑中直接看到它？
+    - <strong>社会脑。</strong>灵长类如何计算社会行为与情绪？这些环路出错时又会发生什么？
+    - <strong>四维系统神经科学。</strong>覆盖全脑，逐个容积、逐个时刻：全脑动态如何产生行为？
+    - <strong>作为神经技术的超声。</strong>功能超声成像填补了电极记录与 fMRI 之间缺失的尺度。我使用这些工具，也同样投入地去搭建它们。
+    - <strong>智能的演化。</strong>跨物种比较大脑，能告诉我们自然智能是如何构建起来的吗？
+
+- title: 教育经历
+  type: time_table
+  contents:
+    - title: 博士
+      institution: 浙江大学，中国杭州
+      year: 2016-2022
+      description:
+        - 脑科学与脑医学学院
+        - 神经生物学
+
+    - title: 学士
+      institution: 温州医科大学，中国温州
+      year: 2012-2016
+      description:
+        - 药学院
+        - 生物制药
+
+- title: 研究经历
+  type: time_table
+  contents:
+    - title: 博士后
+      institution: 冯国平（Guoping Feng）实验室，麻省理工学院，美国剑桥
+      year: 2023 - 至今
+      description:
+        - 研究精神疾病的生物学机制
+        - '麻省理工学院西蒙斯社会脑研究中心（Simons Center for the Social Brain）定向项目 <a href="https://scsb.mit.edu/research/targeted-projects/marmoset-circuits-developing-knowledge-and-tools-to-facilitate-therapeutic-development-for-asd/" target="_blank" rel="noopener noreferrer">Marmoset Circuits: Developing Knowledge and Tools to Facilitate Therapeutic Development for ASD</a> 冯国平实验室一方的负责人'
+
+    - title: 博士后
+      institution: Gord Fishell 实验室，哈佛医学院，美国波士顿
+      year: 2022 - 2023
+      description:
+        - 研究发育过程中 wS1 环路如何组装以控制胡须摆动行为
+
+    - title: 博士
+      institution: 胡海岚（Hailan Hu）实验室，浙江大学，中国杭州
+      year: 2016 - 2022
+      description:
+        - 探究 mPFC 不同细胞类型在社会竞争行为中的作用与动态
+        - 利用在体光电极记录和微型双光子显微镜解析 mPFC 微环路内部的关系
+
+    - title: 暑期学者
+      institution: 罗敏敏（Minmin Luo）实验室，北京生命科学研究所（NIBS），中国北京
+      year: 2016 年夏
+      description:
+      - 利用光纤记录和光遗传学探究多巴胺神经元与五羟色胺神经元在奖赏行为中的作用
+
+    - title: 本科生研究助理
+      institution: 李校堃（Xiaokun Li）实验室，温州医科大学，中国温州
+      year: 2013 - 2016
+      description:
+      - 在小鼠模型上验证碱性成纤维细胞生长因子（bFGF）对脑损伤后血脑屏障的修复作用
+
+
+- title: 荣誉与奖项
+  type: time_table
+  contents:
+    - year: 2023
+      items:
+        - 浙江大学优秀博士学位论文
+    - year: 2022
+      items:
+        - 吴瑞奖（Ray Wu Prize）
+        - 浙江省优秀毕业生
+    - year: 2020
+      items:
+        - 国家奖学金
+    - year: 2016
+      items:
+        - 浙江省优秀毕业生
+
+
+- title: 其他兴趣
+  type: list
+  contents:
+    - '<u>爱好：</u>网球 <span class="hobby-emoji">🎾</span>、骑行 <span class="hobby-emoji" style="animation-delay: 0.3s">🚴</span>、游泳 <span class="hobby-emoji" style="animation-delay: 0.6s">🏊</span>'

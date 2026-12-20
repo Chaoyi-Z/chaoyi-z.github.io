@@ -1,0 +1,340 @@
+---
+layout: page
+title: 颅骨比较图谱
+description: 从小鼠到人：颅骨大小与颅盖骨厚度的交互式比较图谱
+permalink: /zh/works/five-skulls/
+lang: zh
+---
+<style>
+.work-skulls{
+    --ground:#14171a;
+    --surface:#1c211f;
+    --surface-2:#262b28;
+    --line:#333a35;
+    --bone:#ede7d8;
+    --bone-dim:#c9c3b3;
+    --ink-dim:#9ca39a;
+    --teal:#5c9a86;
+    --terracotta:#e3a574;
+    --slate:#9db0b8;
+    --slate-deep:#8797a8;
+    --plate-bg:#f4efe3;
+    --plate-ink:#262420;
+    --plate-line:#d8d0bd;
+  }
+.work-skulls *{box-sizing:border-box;}
+.work-skulls{background:var(--ground);}
+.work-skulls{
+    background:var(--ground);
+    color:var(--bone);
+    font-family:inherit;
+    line-height:1.5;
+    margin:0;
+  }
+.work-skulls h1, .work-skulls h2, .work-skulls h3{font-family:inherit;font-weight:600;text-wrap:balance;margin:0;}
+.work-skulls .sci{font-style:italic;font-family:inherit;}
+.work-skulls .mono{font-family:SFMono-Regular,Consolas,Menlo,monospace;font-variant-numeric:tabular-nums;}
+.work-skulls a{color:inherit;}
+.work-skulls .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+.work-skulls .hero{
+    padding:88px 32px 56px;
+    background:
+      radial-gradient(ellipse 900px 420px at 50% -10%, rgba(92,154,134,0.16), transparent 65%),
+      var(--ground);
+    border-bottom:1px solid var(--line);
+  }
+.work-skulls .hero-inner{max-width:1180px;margin:0 auto;}
+.work-skulls .eyebrow{
+    display:flex;align-items:center;gap:10px;
+    font-family:SFMono-Regular,Consolas,Menlo,monospace;font-size:12.5px;letter-spacing:0.14em;
+    text-transform:uppercase;color:var(--teal);margin-bottom:22px;
+  }
+.work-skulls .eyebrow::before{content:'';width:26px;height:1px;background:var(--teal);display:inline-block;}
+.work-skulls .hero h1{font-size:clamp(40px,6vw,68px);letter-spacing:-0.01em;color:var(--bone);}
+.work-skulls .hero p.lede{
+    max-width:620px;margin:20px 0 0;color:var(--bone-dim);
+    font-size:17px;line-height:1.65;
+  }
+.work-skulls .filmstrip{
+    margin-top:56px;
+    display:flex;align-items:flex-end;gap:0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:28px 0 18px;
+    overflow-x:auto;
+  }
+.work-skulls .filmstrip .cell{
+    flex:0 0 auto;display:flex;flex-direction:column;align-items:center;
+    padding:0 22px;position:relative;
+  }
+.work-skulls .filmstrip .cell + .cell::before{
+    content:'';position:absolute;left:0;top:10%;bottom:28px;width:1px;background:var(--line);
+  }
+.work-skulls .filmstrip img{display:block;filter:drop-shadow(0 6px 18px rgba(0,0,0,0.45));}
+.work-skulls .filmstrip .tag{margin-top:14px;font-size:12px;letter-spacing:0.04em;color:var(--ink-dim);text-align:center;}
+.work-skulls .filmstrip .tag b{display:block;color:var(--bone);font-family:inherit;font-weight:500;font-size:14px;}
+.work-skulls section{padding:64px 32px;}
+.work-skulls .section-head{max-width:640px;margin-bottom:40px;}
+.work-skulls .section-head .kicker{
+    font-family:SFMono-Regular,Consolas,Menlo,monospace;font-size:12px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--terracotta);margin-bottom:10px;display:block;
+  }
+.work-skulls .section-head h2{font-size:30px;color:var(--bone);}
+.work-skulls .section-head p{color:var(--ink-dim);margin-top:12px;font-size:15.5px;}
+.work-skulls .plate-card{
+    max-width:1180px;margin:0 auto;
+    background:var(--plate-bg);
+    border-radius:6px;
+    padding:20px 20px 26px;
+    box-shadow:0 24px 60px -24px rgba(0,0,0,0.6), 0 2px 0 rgba(0,0,0,0.15);
+  }
+.work-skulls .plate-card img{width:100%;display:block;border-radius:2px;}
+.work-skulls .plate-caption{
+    display:flex;justify-content:space-between;gap:24px;
+    padding:14px 6px 2px;color:var(--plate-ink);
+    font-size:12.5px;border-top:1px solid var(--plate-line);margin-top:14px;
+  }
+.work-skulls .plate-caption .label{font-family:SFMono-Regular,Consolas,Menlo,monospace;letter-spacing:0.06em;text-transform:uppercase;color:#8a8060;}
+.work-skulls .plate-caption p{margin:0;max-width:760px;line-height:1.55;}
+.work-skulls .sk-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:1px;background:var(--ground);
+    border:1px solid var(--line);border-radius:8px;overflow:hidden;
+  }
+.work-skulls .sk-card{
+    background:var(--surface);padding:22px 22px 24px;
+    display:flex;flex-direction:column;
+  }
+.work-skulls .sk-card .viewbox{
+    height:220px;margin:0 -22px 16px;position:relative;
+    background:radial-gradient(ellipse 70% 70% at 50% 45%, rgba(255,255,255,0.05), transparent 70%);
+  }
+.work-skulls .sk-card model-viewer{width:100%;height:100%;--poster-color:transparent;}
+.work-skulls .sk-card .viewbox::after{
+    content:'拖动旋转 \00b7 滚动缩放';
+    position:absolute;bottom:6px;right:12px;
+    font-family:SFMono-Regular,Consolas,Menlo,monospace;font-size:9.5px;letter-spacing:0.03em;
+    color:var(--ink-dim);opacity:0.7;pointer-events:none;
+  }
+.work-skulls .sk-card .names{margin-bottom:14px;}
+.work-skulls .sk-card .names .common{font-size:19px;color:var(--bone);display:block;}
+.work-skulls .sk-card .names .sci{font-size:14px;color:var(--accent,var(--teal));display:block;margin-top:2px;}
+.work-skulls .sk-card .stats{display:flex;flex-direction:column;gap:7px;margin-bottom:14px;}
+.work-skulls .stat-row{display:flex;justify-content:space-between;font-size:12.5px;border-bottom:1px dashed var(--line);padding-bottom:6px;}
+.work-skulls .stat-row .k{color:var(--ink-dim);letter-spacing:0.02em;}
+.work-skulls .stat-row .v{color:var(--bone);}
+.work-skulls .sk-card .sk-note{font-size:13px;color:var(--ink-dim);line-height:1.55;margin:0;}
+.work-skulls .sk-card[data-accent="teal"]{--accent:var(--teal);}
+.work-skulls .sk-card[data-accent="terracotta"]{--accent:var(--terracotta);}
+.work-skulls .sk-card[data-accent="slate"]{--accent:var(--slate);}
+.work-skulls .sk-card[data-accent="slate-deep"]{--accent:var(--slate-deep);}
+.work-skulls .sk-card .swatch{width:8px;height:8px;border-radius:50%;background:var(--accent,var(--teal));display:inline-block;margin-right:7px;position:relative;top:-1px;}
+.work-skulls .method{border-top:1px solid var(--line);}
+.work-skulls .method-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;}
+@media (max-width:820px){
+.work-skulls .method-grid{grid-template-columns:1fr;}
+}
+.work-skulls .method h3{color:var(--bone);font-size:17px;margin-bottom:10px;}
+.work-skulls .method p, .work-skulls .method li{color:var(--ink-dim);font-size:14.5px;line-height:1.65;}
+.work-skulls .method ul{margin:0;padding-left:18px;}
+.work-skulls .method li{margin-bottom:8px;}
+.work-skulls .source-table{width:100%;border-collapse:collapse;font-size:13px;}
+.work-skulls .source-table th{
+    text-align:left;font-family:SFMono-Regular,Consolas,Menlo,monospace;font-size:11px;
+    letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-dim);
+    padding:0 10px 8px 0;border-bottom:1px solid var(--line);font-weight:500;
+  }
+.work-skulls .source-table td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);color:var(--bone-dim);vertical-align:top;}
+.work-skulls .source-table tr:last-child td{border-bottom:none;}
+.work-skulls footer{
+    padding:32px 32px 48px;text-align:center;
+    color:var(--ink-dim);font-size:12.5px;border-top:1px solid var(--line);
+  }
+.work-skulls, html[data-theme='dark'] .work-skulls{--ground:var(--global-bg-color);--surface:var(--global-card-bg-color);--surface-2:var(--global-card-bg-color);--line:var(--global-divider-color);--bone:var(--global-text-color);--bone-dim:var(--global-text-color);--ink-dim:var(--global-text-color-light);--teal:var(--global-theme-color);--terracotta:#b8692f;--slate:#5f7f8f;--slate-deep:#566a86;}
+html[data-theme='dark'] .work-skulls{--terracotta:#e3a574;--slate:#9db0b8;--slate-deep:#8797a8;}
+.work-skulls{background:none;line-height:inherit;}
+.work-skulls .hero{padding:0 0 1.5rem;background:none;border-bottom:none;}
+.work-skulls .hero p.lede{margin-top:0;max-width:none;font-size:inherit;line-height:inherit;color:inherit;}
+.work-skulls section{padding:2rem 0;}
+.work-skulls .section-head h2{font-size:1.6rem;font-weight:400;}
+.work-skulls h3{font-weight:500;}
+.work-skulls .filmstrip{margin-top:1.5rem;}
+.work-skulls .sk-card .viewbox{background:radial-gradient(ellipse 70% 70% at 50% 45%,rgba(130,130,130,.16),transparent 70%);}
+.work-skulls footer{padding:1.5rem 0 0;}
+html:not([data-theme='dark']) .work-skulls .filmstrip img{filter:brightness(.72) contrast(1.15) drop-shadow(0 4px 10px rgba(0,0,0,.18));}
+html:not([data-theme='dark']) .work-skulls .sk-card .viewbox{background:radial-gradient(ellipse 75% 75% at 50% 45%,rgba(60,60,60,.34),transparent 72%);}
+</style>
+<div class="work-skulls">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+
+
+<div class="hero">
+  <div class="hero-inner">
+    
+    <p class="lede">从小鼠到人，五个物种的颅骨均由各自的表面网格按同一比例渲染而成，构成一份实用图谱，展示神经科学研究常用模式动物的颅骨大小与颅盖骨厚度。下方每件标本都是可交互的 3D 模型：拖动旋转，滚动缩放。</p>
+
+    <div class="filmstrip">
+      <div class="cell"><img src="/works/five-skulls/img/filmstrip-mouse.png" width="14" height="6" alt="小鼠颅骨，真实比例"><div class="tag"><b>小鼠</b>21 mm</div></div>
+      <div class="cell"><img src="/works/five-skulls/img/filmstrip-rat.png" width="31" height="16" alt="大鼠颅骨，真实比例"><div class="tag"><b>大鼠</b>47 mm</div></div>
+      <div class="cell"><img src="/works/five-skulls/img/filmstrip-marmoset.png" width="32" height="19" alt="狨猴颅骨，真实比例"><div class="tag"><b>狨猴</b>50 mm</div></div>
+      <div class="cell"><img src="/works/five-skulls/img/filmstrip-macaque.png" width="92" height="62" alt="猕猴颅骨，真实比例"><div class="tag"><b>猕猴</b>136 mm</div></div>
+      <div class="cell"><img src="/works/five-skulls/img/filmstrip-human.png" width="153" height="110" alt="人颅骨，真实比例"><div class="tag"><b>人</b>228 mm</div></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="section-head">
+    <span class="kicker">图版 1</span>
+    <h2>大小与颅盖骨厚度对照</h2>
+    <p>上：文献报道的各物种颅盖骨（颅顶）总厚度范围。下：五件标本的侧面渲染图，按同一比例从小鼠排到人。</p>
+  </div>
+  <div class="plate-card">
+    <img src="/works/five-skulls/img/plate1.png" alt="五个物种颅骨厚度与大小的比较">
+    <div class="plate-caption">
+      <span class="label">图 1</span>
+      <p>渲染图由各标本自身的表面网格按同一比例生成。厚度范围指背侧皮层上方的颅盖骨总厚度，数据取自比较解剖学文献；人的颞骨鳞部是个明显的例外，厚度仅 &asymp;2&ndash;5&nbsp;mm，是经颅超声所利用的薄骨声窗。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <span class="kicker">标本 &middot; 可交互</span>
+    <h2>五种颅骨详解</h2>
+    <p>下方每个模型都是标本的真实 3D 网格，为便于网页显示做了简化。测量值直接取自网格，而非教科书中的平均值——不同个体的颅骨会有差异。</p>
+  </div>
+  <div class="sk-grid">
+    
+    <div class="sk-card" data-accent="teal">
+      <div class="viewbox">
+        <model-viewer src="/works/five-skulls/models/mouse.glb" alt="小鼠颅骨的交互式 3D 模型"
+          camera-controls touch-action="pan-y" shadow-intensity="0.8" shadow-softness="0.9"
+          exposure="1.05" orientation="180deg 0deg 0deg" camera-orbit="180deg 90deg 105%" field-of-view="30deg"
+          interaction-prompt="when-focused" style="background-color:transparent;">
+        </model-viewer>
+      </div>
+      <div class="names"><span class="common">小鼠</span><span class="sci">Mus musculus</span></div>
+      <div class="stats">
+        <div class="stat-row"><span class="k"><span class="swatch"></span>颅长</span><span class="v mono">21 mm</span></div>
+        <div class="stat-row"><span class="k">颅盖骨厚度</span><span class="v mono">0.15–0.50 mm</span></div>
+      </div>
+      <p class="sk-note">最常用的实验啮齿动物。它的颅盖骨很薄，许多光学和超声技术可以直接透过完整的颅骨进行，或者只需把骨磨薄而不必去除。</p>
+    </div>
+
+    <div class="sk-card" data-accent="teal">
+      <div class="viewbox">
+        <model-viewer src="/works/five-skulls/models/rat.glb" alt="大鼠颅骨的交互式 3D 模型"
+          camera-controls touch-action="pan-y" shadow-intensity="0.8" shadow-softness="0.9"
+          exposure="1.05" camera-orbit="0deg 90deg 105%" field-of-view="30deg"
+          interaction-prompt="when-focused" style="background-color:transparent;">
+        </model-viewer>
+      </div>
+      <div class="names"><span class="common">大鼠</span><span class="sci">Rattus norvegicus</span></div>
+      <div class="stats">
+        <div class="stat-row"><span class="k"><span class="swatch"></span>颅长</span><span class="v mono">47 mm</span></div>
+        <div class="stat-row"><span class="k">颅盖骨厚度</span><span class="v mono">0.65–0.98 mm</span></div>
+      </div>
+      <p class="sk-note">单看颅长就比小鼠大，颅盖骨厚度约为小鼠的两倍——这一差距已足以改变哪些透颅方法仍然可行。</p>
+    </div>
+
+    <div class="sk-card" data-accent="terracotta">
+      <div class="viewbox">
+        <model-viewer src="/works/five-skulls/models/marmoset.glb" alt="狨猴颅骨的交互式 3D 模型"
+          camera-controls touch-action="pan-y" shadow-intensity="0.8" shadow-softness="0.9"
+          exposure="1.05" camera-orbit="0deg 90deg 105%" field-of-view="30deg"
+          interaction-prompt="when-focused" style="background-color:transparent;">
+        </model-viewer>
+      </div>
+      <div class="names"><span class="common">狨猴</span><span class="sci">Callithrix jacchus</span></div>
+      <div class="stats">
+        <div class="stat-row"><span class="k"><span class="swatch"></span>颅长</span><span class="v mono">50 mm</span></div>
+        <div class="stat-row"><span class="k">颅盖骨厚度</span><span class="v mono">≈1.0–1.5 mm</span></div>
+      </div>
+      <p class="sk-note">一种小型新世界猴，也是灵长类神经科学中发展迅速的模式动物。它受重视的原因之一，是颅骨足够薄，一些在大型灵长类中行不通的透颅方法在它身上仍然可用。</p>
+    </div>
+
+    <div class="sk-card" data-accent="slate">
+      <div class="viewbox">
+        <model-viewer src="/works/five-skulls/models/macaque.glb" alt="猕猴颅骨的交互式 3D 模型"
+          camera-controls touch-action="pan-y" shadow-intensity="0.8" shadow-softness="0.9"
+          exposure="1.05" camera-orbit="0deg 90deg 105%" field-of-view="30deg"
+          interaction-prompt="when-focused" style="background-color:transparent;">
+        </model-viewer>
+      </div>
+      <div class="names"><span class="common">猕猴</span><span class="sci">Macaca mulatta</span></div>
+      <div class="stats">
+        <div class="stat-row"><span class="k"><span class="swatch"></span>颅长</span><span class="v mono">136 mm</span></div>
+        <div class="stat-row"><span class="k">颅盖骨厚度</span><span class="v mono">≈2–4 mm</span></div>
+      </div>
+      <p class="sk-note">经典的实验灵长类动物。它的颞骨较厚，大多数功能成像和神经调控实验仍需开颅，或通过手术磨薄出一个骨窗。</p>
+    </div>
+
+    <div class="sk-card" data-accent="slate-deep">
+      <div class="viewbox">
+        <model-viewer src="/works/five-skulls/models/human.glb" alt="人颅骨的交互式 3D 模型"
+          camera-controls touch-action="pan-y" shadow-intensity="0.8" shadow-softness="0.9"
+          exposure="1.05" camera-orbit="0deg 90deg 105%" field-of-view="30deg"
+          interaction-prompt="when-focused" style="background-color:transparent;">
+        </model-viewer>
+      </div>
+      <div class="names"><span class="common">人</span><span class="sci">Homo sapiens</span></div>
+      <div class="stats">
+        <div class="stat-row"><span class="k"><span class="swatch"></span>颅长</span><span class="v mono">228 mm</span></div>
+        <div class="stat-row"><span class="k">颅盖骨厚度</span><span class="v mono">≈4–8 mm</span></div>
+      </div>
+      <p class="sk-note">五者中颅盖骨最厚：内外两层致密的骨板夹着一层海绵状的板障。颞骨鳞部厚约 2–5 mm，是唯一薄到可以进行经颅超声的区域，即所谓的“声窗”。</p>
+    </div>
+  </div>
+</section>
+
+<section class="method">
+  <div class="section-head">
+    <span class="kicker">方法与来源</span>
+    <h2>这份图谱是如何制作的</h2>
+  </div>
+  <div class="method-grid">
+    <div>
+      <h3>渲染与定向</h3>
+      <p>每件标本都是一个 3D 表面网格（STL/GLB），并自动定向为标准侧面观：先检测其左右镜像对称轴，再在与之垂直的平面内将模型调平，使腹侧的齿列／腭线保持水平——以此近似解剖学上将咬合平面置于水平的惯例。图版&nbsp;1 中的静态渲染图采用平行投影，光照和着色完全一致，因此各标本之间不存在透视缩短造成的偏差。本页的交互模型就是这些定向后的网格，每个简化到 80,000 个面以下，以便在浏览器中流畅旋转。</p>
+      <h3 style="margin-top:22px;">比例</h3>
+      <p>“真实比例”图版中的五幅渲染图共用同一视野（以 mm 计）。长度为每件标本沿自身长轴的最大颅长，直接从网格测得——这些都是单个标本，而非物种平均值，因此会落在文献报道的范围之内（偶尔也会落在范围之外）。</p>
+    </div>
+    <div>
+      <h3>标本来源</h3>
+      <table class="source-table">
+        <thead><tr><th>标本</th><th>格式</th><th>备注</th></tr></thead>
+        <tr><td>小鼠<br><span class="sci" style="font-size:12px;">Mus musculus</span></td><td>STL</td><td>全颅骨表面扫描</td></tr>
+        <tr><td>大鼠<br><span class="sci" style="font-size:12px;">Rattus norvegicus</span></td><td>STL</td><td>全颅骨表面扫描</td></tr>
+        <tr><td>狨猴<br><span class="sci" style="font-size:12px;">Callithrix jacchus</span></td><td>STL</td><td>全颅骨表面扫描</td></tr>
+        <tr><td>猕猴<br><span class="sci" style="font-size:12px;">Macaca mulatta</span></td><td>GLB</td><td>由 23 个部件组成的网格，渲染时已合并</td></tr>
+        <tr><td>人<br><span class="sci" style="font-size:12px;">Homo sapiens</span></td><td>GLB</td><td>25 块带标注的颅骨，已合并；已做 ×10 单位校正</td></tr>
+      </table>
+      <p style="margin-top:16px;">人颅骨网格在源文件中以厘米为单位；这里做了 &times;10 校正，将其换算为毫米，与成人颅骨尺寸大致相符。颅盖骨厚度范围（图版&nbsp;1 中的条形）为各物种的文献数据，与这些网格无关。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  基于为本项目提供的标本网格制作 &middot; 渲染图与图表由 PyVista 和 Matplotlib 生成 &middot; 3D 查看器采用 &lt;model-viewer&gt; &middot; 不可用于临床或分类学用途
+</footer>
+
+<script>
+  // Some hosts' CSP blocks <model-viewer>'s internal fetch() of data: URIs.
+  // Blob URLs are created locally (no network fetch) and are not subject to
+  // that restriction, so convert any embedded base64 GLB up front.
+  (function () {
+    function b64ToBlobUrl(b64) {
+      const binary = atob(b64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      const blob = new Blob([bytes], { type: 'model/gltf-binary' });
+      return URL.createObjectURL(blob);
+    }
+    document.querySelectorAll('model-viewer[data-glb-b64]').forEach(function (mv) {
+      const b64 = mv.getAttribute('data-glb-b64');
+      mv.removeAttribute('data-glb-b64');
+      mv.src = b64ToBlobUrl(b64);
+    });
+  })();
+</script>
+</div>

@@ -31,6 +31,15 @@ jobs:
       run: |
         npm install -g mermaid.cli
         bundle exec jekyll build
+    # On a pull request nothing is deployed; keep the built site for a few days
+    # so the change can be downloaded and previewed before it is merged.
+    - name: Upload preview build
+      if: github.event_name == 'pull_request'
+      uses: actions/upload-artifact@v4
+      with:
+        name: site-preview
+        path: _site
+        retention-days: 3
     - name: Deploy 🚀
       if: github.event_name != 'pull_request'
       uses: JamesIves/github-pages-deploy-action@v4

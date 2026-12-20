@@ -172,6 +172,15 @@ collections:
   projects:
     output: false
     permalink: /projects/:path/
+  # Chinese version: translated blog posts and news items (see _data/zh.yml)
+  posts_zh:
+    output: true
+    permalink: /zh/blog/:year/:title/
+  news_zh:
+    defaults:
+      layout: post
+    output: true
+    permalink: /zh/news/:path/
 
 announcements:
   enabled: true
@@ -234,6 +243,29 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  # Chinese version
+  - scope:
+      path: ""
+      type: "posts_zh"
+    values:
+      layout: post
+      lang: zh
+      related_posts: false
+  - scope:
+      path: ""
+      type: "news_zh"
+    values:
+      layout: post
+      lang: zh
+      related_posts: false
+  - scope:
+      path: "_pages/zh"
+    values:
+      lang: zh
+  - scope:
+      path: "zh"
+    values:
+      lang: zh
 
 # -----------------------------------------------------------------------------
 # Jekyll Minifier

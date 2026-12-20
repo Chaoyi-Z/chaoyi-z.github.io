@@ -11,7 +11,8 @@ layout: default
 
           <article>
             <div class="cv">
-              {% for entry in site.data.cv %}
+              {%- if page.lang == 'zh' -%}{%- assign cv_entries = site.data.cv_zh -%}{%- else -%}{%- assign cv_entries = site.data.cv -%}{%- endif -%}
+              {% for entry in cv_entries %}
                 <div class="card mt-3 p-3">
                   <h3 class="card-title font-weight-medium">{{ entry.title }}</h3>
                   <div>
