@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+  <!-- Head -->
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">    <!-- Metadata, OpenGraph and Schema.org -->
+    
+
+    <!-- Standard metadata -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>狨猴 fUS 成像装置 | Chaoyi Zhang</title>
+    <meta name="author" content="Chaoyi  Zhang">
+    <meta name="description" content="我们为清醒狨猴功能超声成像搭建的头部植入体与狨猴椅">
+    <meta name="keywords" content="Chaoyi Zhang, personal, academic-website, portfolio-website">
+
+
+    <!-- Bootstrap & MDB -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha256-DF7Zhf293AJxJNTmh5zhoYYIMs2oXitRfBjY+9L//AY=" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous">
+
+    <!-- Bootstrap Table -->
+    <link defer rel="stylesheet" href="https://unpkg.com/bootstrap-table@1.21.4/dist/bootstrap-table.min.css">
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css" integrity="sha256-mUZM63G8m73Mcidfrv5E+Y61y7a12O5mW4ezU3bxqW4=" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.1/css/academicons.min.css" integrity="sha256-i1+4qU2G2860dGGIOJscdC30s9beBXjFfzjWLjBRsBg=" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons">
+
+    <!-- Code Syntax Highlighting -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jwarby/jekyll-pygments-themes@master/github.css" media="" id="highlight_theme_light">
+
+    
+
+    <!-- Styles -->
+    
+    <link rel="shortcut icon" href="/assets/img/favicon.ico">
+    
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="canonical" href="https://chaoyi-z.github.io/zh/works/marmoset-fus-setup/">
+
+    <!-- Dark Mode -->
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jwarby/jekyll-pygments-themes@master/native.css" media="none" id="highlight_theme_dark">
+
+    <script src="/assets/js/theme.js"></script>
+    <script src="/assets/js/dark_mode.js"></script>
+    
+
+  </head>
+
+  <!-- Body -->
+  <body class="fixed-top-nav sticky-bottom-footer">
+
+    <!-- Header -->
+    <header>
+
+      <!-- Nav Bar -->
+      <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top">
+        <div class="container">
+<a class="navbar-brand title font-weight-lighter" href="/zh/">张超逸</a>
+          <!-- Navbar Toggle -->
+          <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar top-bar"></span>
+            <span class="icon-bar middle-bar"></span>
+            <span class="icon-bar bottom-bar"></span>
+          </button>
+
+          <div class="collapse navbar-collapse text-right" id="navbarNav">
+            <ul class="navbar-nav ml-auto flex-nowrap">
+
+              <!-- About -->
+              <li class="nav-item ">
+                <a class="nav-link" href="/zh/">关于</a>
+              </li>
+              
+              <!-- Blog -->
+              <li class="nav-item ">
+                <a class="nav-link" href="/zh/blog/">博客</a>
+              </li>
+
+              <!-- Other pages -->
+              <li class="nav-item ">
+                <a class="nav-link" href="/zh/works/">作品</a>
+              </li>
+              <li class="nav-item ">
+                <a class="nav-link" href="/zh/publications/">论文</a>
+              </li>
+              <li class="nav-item ">
+                <a class="nav-link" href="/zh/cv/">简历</a>
+              </li>
+<!-- Language switch -->
+              <li class="nav-item">
+                <a class="nav-link" href="/works/marmoset-fus-setup/" title="English version">EN</a>
+              </li>
+
+              <!-- Toogle theme mode -->
+              <li class="toggle-container">
+                <button id="light-toggle" title="Change theme">
+                  <i class="fas fa-moon"></i>
+                  <i class="fas fa-sun"></i>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Scrolling Progress Bar -->
+      <progress id="progress" value="0">
+        <div class="progress-container">
+          <span class="progress-bar"></span>
+        </div>
+      </progress>
+    </header>
+
+
+    <!-- Content -->
+    <div class="container mt-5">
+      
+        <!-- page.html -->
+        <div class="post">
+
+          <header class="post-header">
+            <h1 class="post-title">狨猴 fUS 成像装置</h1>
+            <p class="post-description">我们为清醒狨猴功能超声成像搭建的头部植入体与狨猴椅</p>
+          </header>
+
+          <article>
+            <style>
+  .fus-setup{--line:var(--global-divider-color,rgba(0,0,0,.1));--muted:var(--global-text-color-light,#828282);--accent:var(--global-theme-color,#b509ac);}
+  .fus-setup h2{margin-top:2.2rem;font-size:1.6rem;}
+  .fus-setup h2:first-of-type{margin-top:1.2rem;}
+  .fus-setup .viewer{border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:1.2rem 0 1.6rem;background:var(--global-card-bg-color,#fff);}
+  .fus-setup .stage{position:relative;height:440px;cursor:grab;
+    background:radial-gradient(ellipse 70% 70% at 50% 45%,rgba(130,130,130,.14),transparent 72%);}
+  .fus-setup model-viewer{position:absolute;inset:0;width:100%;height:100%;--poster-color:transparent;background-color:transparent;}
+  .fus-setup .hint{position:absolute;left:14px;bottom:10px;font-size:.75rem;color:var(--muted);pointer-events:none;}
+  .fus-setup .toggle{position:absolute;right:12px;top:12px;font:inherit;font-size:.85rem;padding:.35rem .8rem;border-radius:4px;cursor:pointer;
+    border:1px solid var(--accent);background:var(--global-bg-color,#fff);color:var(--accent);transition:background .15s,color .15s;}
+  .fus-setup .toggle:hover,.fus-setup .toggle[aria-pressed="true"]{background:var(--accent);color:var(--global-hover-text-color,#fff);}
+  .fus-setup .info{padding:1rem 1.2rem 1.1rem;border-top:1px solid var(--line);}
+  .fus-setup .info h3{font-size:1.15rem;margin:0 0 .3rem;}
+  .fus-setup .info p{margin:0 0 .6rem;}
+  .fus-setup .meta{font-size:.85rem;color:var(--muted);margin:0;}
+  .fus-setup .legend{list-style:none;margin:.2rem 0 .7rem;padding:0;display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-size:.9rem;}
+  .fus-setup .legend li{display:flex;align-items:center;gap:.45rem;}
+  .fus-setup .legend i{width:.75rem;height:.75rem;border-radius:2px;display:inline-block;flex:none;}
+  .fus-setup .dl{margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line);}
+  .fus-setup .dl-btn{font:inherit;font-size:.9rem;padding:.4rem .9rem;border-radius:4px;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;
+    border:1px solid var(--accent);background:var(--global-bg-color,#fff);color:var(--accent);transition:background .15s,color .15s;}
+  .fus-setup .dl-btn:hover{background:var(--accent);color:var(--global-hover-text-color,#fff);}
+  .fus-setup .dl-btn svg{width:1em;height:1em;}
+  .fus-setup .dl-note{font-size:.85rem;color:var(--muted);margin-left:.6rem;}
+  .fus-setup .dl-form{margin-top:.7rem;max-width:440px;}
+  .fus-setup .dl-form[hidden]{display:none;}
+  .fus-setup .dl-form label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.3rem;}
+  .fus-setup .dl-row{display:flex;gap:.5rem;}
+  .fus-setup .dl-form input{flex:1;min-width:0;font:inherit;padding:.4rem .6rem;border-radius:4px;border:1px solid var(--line);background:var(--global-bg-color,#fff);color:var(--global-text-color,#000);}
+  .fus-setup .dl-form input:focus{outline:2px solid var(--accent);outline-offset:1px;}
+  .fus-setup .dl-form button{font:inherit;padding:.4rem .9rem;border-radius:4px;border:1px solid var(--accent);background:var(--accent);color:var(--global-hover-text-color,#fff);cursor:pointer;}
+  .fus-setup .dl-form button:disabled{opacity:.6;cursor:default;}
+  .fus-setup .dl-msg{min-height:1.3rem;margin:.45rem 0 0;font-size:.88rem;color:#c0392b;}
+  .fus-setup .dl-msg.busy,.fus-setup .dl-msg.ok{color:var(--muted);}
+  .fus-setup .dl-ask{font-size:.88rem;margin:.3rem 0 0;}
+  @media (max-width:576px){.fus-setup .stage{height:340px;}}
+</style>
+
+<div class="fus-setup">
+  <p>这是我们在清醒狨猴上开展功能超声成像所用的自制硬件：一个头部植入体，用来在颅窗上方固定头部；以及一把狨猴椅，让动物坐在探头下方。下方每个模型都是实际的 CAD 设计。拖动旋转，滚动缩放，点击模型可将其拆解或重新组装。原始 CAD 文件可凭访问码下载。</p>
+
+  <h2>头部植入体</h2>
+  <p>植入体在成像时固定头部。超声探头透过颅骨上的颅窗对大脑成像。</p>
+
+  <div class="viewer">
+    <div class="stage" data-explode>
+      <model-viewer src="/works/marmoset-fus-setup/models/implant-on-skull.glb" alt="头部植入体（带头柱的框架和盖板）安装在狨猴颅骨上的 3D 模型" camera-controls touch-action="pan-y" shadow-intensity="0.5" shadow-softness="1" exposure="0.9" environment-image="neutral" camera-orbit="35deg 62deg 110%" max-camera-orbit="auto auto 400%" field-of-view="30deg" interaction-prompt="none"></model-viewer>
+      <button type="button" class="toggle" aria-pressed="false">拆解</button>
+      <span class="hint">点击模型可拆解查看各部件</span>
+    </div>
+    <div class="info">
+      <h3>颅骨上的植入体</h3>
+      <ul class="legend">
+        <li>
+<i style="background:#d6c9ad"></i>狨猴颅骨</li>
+        <li>
+<i style="background:#99a1ab"></i>带头柱的框架</li>
+        <li>
+<i style="background:#cc8f5c"></i>盖板</li>
+      </ul>
+      <p>植入体安装在狨猴颅骨模型上的样子。框架底面呈弧形，贴合颅顶，头柱朝向头的后方。头柱固定在框架上，狨猴椅正是通过夹持头柱来保持头部不动。盖板位于框架上方，通过三个螺丝孔固定。</p>
+      <p class="meta">植入体尺寸：40.0 × 20.9 × 14.9 mm</p>
+      <div class="dl" data-download="/works/marmoset-fus-setup/downloads/head-implant-cad.zip" data-name="head-implant-cad.zip">
+        <button type="button" class="dl-btn"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path></svg>下载 CAD 文件</button><span class="dl-note">STEP 和 STL，1.1 MB · 需要访问码</span>
+        <form class="dl-form" autocomplete="off" hidden>
+          <label>访问码</label>
+          <div class="dl-row">
+<input type="password" required><button type="submit">下载</button>
+</div>
+          <div class="dl-msg" role="status"></div>
+          <p class="dl-ask">没有访问码？请发邮件至 <a href="mailto:zhangcy@mit.edu?subject=Access%20request%3A%20head%20implant%20CAD%20files">zhangcy@mit.edu</a> 申请。</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <h2>狨猴椅</h2>
+  <p>狨猴坐在椅中，成像过程中椅子将其头部固定在超声探头下方。</p>
+
+  <div class="viewer">
+    <div class="stage" data-explode>
+      <model-viewer src="/works/marmoset-fus-setup/models/chair.glb" alt="狨猴椅及其部件的 3D 模型" camera-controls touch-action="pan-y" shadow-intensity="0.5" shadow-softness="1" exposure="0.9" environment-image="neutral" camera-orbit="135deg 65deg 110%" max-camera-orbit="auto auto 400%" field-of-view="30deg" interaction-prompt="none"></model-viewer>
+      <button type="button" class="toggle" aria-pressed="false">拆解</button>
+      <span class="hint">点击模型可拆解查看各部件</span>
+    </div>
+    <div class="info">
+      <h3>狨猴椅总装</h3>
+      <ul class="legend">
+        <li>
+<i style="background:#9e85b8"></i>顶板</li>
+        <li>
+<i style="background:#73ada3"></i>顶部下板</li>
+        <li>
+<i style="background:#dbc26b"></i>齿轮箱</li>
+        <li>
+<i style="background:#789eb8"></i>框架与躯干环</li>
+        <li>
+<i style="background:#d6786b"></i>颈圈</li>
+        <li>
+<i style="background:#e0a861"></i>颈环</li>
+        <li>
+<i style="background:#5c7a99"></i>筒体</li>
+        <li>
+<i style="background:#4d4f54"></i>螺丝</li>
+      </ul>
+      <p class="meta">组装后尺寸：260.9 × 209.0 × 114.3 mm</p>
+      <div class="dl" data-download="/works/marmoset-fus-setup/downloads/marmoset-chair-cad.zip" data-name="marmoset-chair-cad.zip">
+        <button type="button" class="dl-btn"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path></svg>下载 CAD 文件</button><span class="dl-note">STEP 和 STL，1.5 MB · 需要访问码</span>
+        <form class="dl-form" autocomplete="off" hidden>
+          <label>访问码</label>
+          <div class="dl-row">
+<input type="password" required><button type="submit">下载</button>
+</div>
+          <div class="dl-msg" role="status"></div>
+          <p class="dl-ask">没有访问码？请发邮件至 <a href="mailto:zhangcy@mit.edu?subject=Access%20request%3A%20marmoset%20chair%20CAD%20files">zhangcy@mit.edu</a> 申请。</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script>
+(function () {
+  var DURATION = 900;
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".fus-setup [data-explode]"), function (stage) {
+    var mv = stage.querySelector("model-viewer"), btn = stage.querySelector(".toggle"), hint = stage.querySelector(".hint");
+    var pos = 0, open = false, raf = 0, ready = false;
+
+    function show(p) {
+      pos = p;
+      // stay just inside the clip so the last frame never wraps back to the start
+      mv.currentTime = Math.min(ease(p), 0.999) * (mv.duration || 1);
+    }
+    function prepare() {
+      if (ready) return;
+      ready = true;
+      mv.animationName = "explode";
+      mv.pause();
+      show(0);
+    }
+    function zoom(out) {
+      var o = mv.getCameraOrbit();
+      mv.cameraOrbit = o.theta + "rad " + o.phi + "rad " + (out ? "190%" : "112%");
+    }
+    function toggle() {
+      prepare();
+      open = !open;
+      btn.setAttribute("aria-pressed", open ? "true" : "false");
+      btn.textContent = open ? "组装" : "拆解";
+      hint.textContent = open ? "再次点击可重新组装" : "点击模型可拆解查看各部件";
+      zoom(open);
+      cancelAnimationFrame(raf);
+      var from = pos, to = open ? 1 : 0, start = performance.now();
+      (function step(now) {
+        var k = Math.min((now - start) / DURATION, 1);
+        show(from + (to - from) * k);
+        if (k < 1) raf = requestAnimationFrame(step);
+      })(start);
+    }
+
+    mv.addEventListener("load", prepare);
+    btn.addEventListener("click", function (e) { e.stopPropagation(); toggle(); });
+
+    // A click on the model toggles too, but a drag (rotate) does not.
+    var down = null;
+    mv.addEventListener("pointerdown", function (e) { down = { x: e.clientX, y: e.clientY, t: Date.now() }; });
+    mv.addEventListener("pointerup", function (e) {
+      if (!down) return;
+      var moved = Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y);
+      if (moved < 6 && Date.now() - down.t < 500) toggle();
+      down = null;
+    });
+  });
+})();
+</script>
+
+<script>
+// Locked downloads: the CAD files are stored encrypted (see bin/lock-pages.mjs).
+// The access code decrypts them here in the browser; nothing is sent anywhere.
+(function () {
+  var SALT = "LZgWWGVSuUgDOGVGkoK0rw==", ITER = 600000, STORE = "locked-pages-code";
+  function b64(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  function deriveKey(code) {
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(code.normalize("NFKC")), "PBKDF2", false, ["deriveKey"])
+      .then(function (base) {
+        return crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(SALT), iterations: ITER, hash: "SHA-256" },
+          base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+      });
+  }
+  function save(data, name) {
+    var url = URL.createObjectURL(new Blob([data], { type: "application/zip" }));
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".fus-setup [data-download]"), function (box) {
+    var open = box.querySelector(".dl-btn"), form = box.querySelector(".dl-form"), input = form.querySelector("input"),
+        go = form.querySelector("button"), msg = box.querySelector(".dl-msg");
+    function say(text, cls) { msg.textContent = text; msg.className = "dl-msg" + (cls ? " " + cls : ""); }
+
+    function download(code) {
+      go.disabled = true;
+      say("正在验证…", "busy");
+      var file = fetch(box.getAttribute("data-download") + ".enc").then(function (r) {
+        if (!r.ok) throw new Error("load");
+        return r.arrayBuffer();
+      });
+      return Promise.all([deriveKey(code), file]).then(function (v) {
+        return crypto.subtle.decrypt({ name: "AES-GCM", iv: new Uint8Array(v[1], 0, 12) }, v[0], new Uint8Array(v[1], 12))
+          .catch(function () { throw new Error("wrong"); });
+      }).then(function (data) {
+        try { sessionStorage.setItem(STORE, code); } catch (e) {}
+        save(data, box.getAttribute("data-name"));
+        say("已开始下载。", "ok");
+      }).catch(function (e) {
+        if (e.message === "wrong") {
+          try { sessionStorage.removeItem(STORE); } catch (x) {}
+          say("访问码不正确，请检查后重试。");
+          input.select();
+        } else {
+          say("文件加载失败，请检查网络连接后重试。");
+        }
+      }).then(function () { go.disabled = false; });
+    }
+
+    open.addEventListener("click", function () {
+      form.hidden = false;
+      var saved = null;
+      try { saved = sessionStorage.getItem(STORE); } catch (e) {}
+      if (!window.crypto || !crypto.subtle) { say("下载需要安全（https）连接和较新版本的浏览器。"); go.disabled = true; return; }
+      if (saved) { input.value = saved; download(saved); } else { input.focus(); }
+    });
+    form.addEventListener("submit", function (e) { e.preventDefault(); if (input.value) download(input.value); });
+  });
+})();
+</script>
+
+          </article>
+
+        </div>
+
+      
+    </div>
+
+    <!-- Footer -->    <footer class="sticky-bottom mt-5">
+      <div class="container">
+        © Copyright 2026 张超逸. 
+      </div>
+    </footer>
+
+    <!-- JavaScripts -->
+    <!-- jQuery -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+
+    <!-- Bootsrap & MDB scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js" integrity="sha256-fgLAgv7fyCGopR/gBNq2iW3ZKIdqIcyshnUULC4vex8=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script>
+
+    <!-- Masonry & imagesLoaded -->
+  <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@4/imagesloaded.pkgd.min.js"></script>
+  <script defer src="/assets/js/masonry.js" type="text/javascript"></script>
+    
+  <!-- Medium Zoom JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.0.8/dist/medium-zoom.min.js" integrity="sha256-7PhEpEWEW0XXQ0k6kQrPKwuoIomz8R8IYyuU1Qew4P8=" crossorigin="anonymous"></script>
+  <script defer src="/assets/js/zoom.js"></script>
+
+  <!-- Bootstrap Table -->
+  <script defer src="https://unpkg.com/bootstrap-table@1.21.4/dist/bootstrap-table.min.js"></script>
+
+  <!-- Load Common JS -->
+  <script src="/assets/js/no_defer.js"></script>
+  <script defer src="/assets/js/common.js"></script>
+  <script defer src="/assets/js/copy_code.js" type="text/javascript"></script>
+
+    
+
+    <!-- MathJax -->
+  <script type="text/javascript">
+    window.MathJax = {
+      tex: {
+        tags: 'ams'
+      }
+    };
+  </script>
+  <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.0/es5/tex-mml-chtml.js"></script>
+  <script defer src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XCV05YMQBF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-XCV05YMQBF');
+  </script>
+    
+
+<!-- Scrolling Progress Bar -->
+<script type="text/javascript">
+  /*
+   * This JavaScript code has been adapted from the article 
+   * https://css-tricks.com/reading-position-indicator/ authored by Pankaj Parashar, 
+   * published on the website https://css-tricks.com on the 7th of May, 2014.
+   * Couple of changes were made to the original code to make it compatible 
+   * with the `al-foio` theme.
+   */
+  const progressBar = $("#progress");
+  /*
+   * We set up the bar after all elements are done loading.
+   * In some cases, if the images in the page are larger than the intended
+   * size they'll have on the page, they'll be resized via CSS to accomodate
+   * the desired size. This mistake, however, breaks the computations as the
+   * scroll size is computed as soon as the elements finish loading.
+   * To account for this, a minimal delay was introduced before computing the
+   * values.
+   */
+  window.onload = function () {
+    setTimeout(progressBarSetup, 50);
+  };
+  /*
+   * We set up the bar according to the browser.
+   * If the browser supports the progress element we use that.
+   * Otherwise, we resize the bar thru CSS styling
+   */
+  function progressBarSetup() {
+    if ("max" in document.createElement("progress")) {
+      initializeProgressElement();
+      $(document).on("scroll", function() {
+        progressBar.attr({ value: getCurrentScrollPosition() });
+      });
+      $(window).on("resize", initializeProgressElement);
+    } else {
+      resizeProgressBar();
+      $(document).on("scroll", resizeProgressBar);
+      $(window).on("resize", resizeProgressBar);
+    }
+  }
+  /*
+   * The vertical scroll position is the same as the number of pixels that
+   * are hidden from view above the scrollable area. Thus, a value > 0 is
+   * how much the user has scrolled from the top
+   */
+  function getCurrentScrollPosition() {
+    return $(window).scrollTop();
+  }
+
+  function initializeProgressElement() {
+    let navbarHeight = $("#navbar").outerHeight(true);
+    $("body").css({ "padding-top": navbarHeight });
+    $("progress-container").css({ "padding-top": navbarHeight });
+    progressBar.css({ top: navbarHeight });
+    progressBar.attr({
+      max: getDistanceToScroll(),
+      value: getCurrentScrollPosition(),
+    });
+  }
+  /*
+   * The offset between the html document height and the browser viewport
+   * height will be greater than zero if vertical scroll is possible.
+   * This is the distance the user can scroll
+   */
+  function getDistanceToScroll() {
+    return $(document).height() - $(window).height();
+  }
+
+  function resizeProgressBar() {
+    progressBar.css({ width: getWidthPercentage() + "%" });
+  }
+  // The scroll ratio equals the percentage to resize the bar
+  function getWidthPercentage() {
+    return (getCurrentScrollPosition() / getDistanceToScroll()) * 100;
+  }
+</script>
+
+  </body>
+</html>
