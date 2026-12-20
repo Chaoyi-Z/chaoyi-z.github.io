@@ -4,9 +4,29 @@
       <!-- Nav Bar -->
       <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}">
         <div class="container">
-          {% if page.permalink != '/' -%}
-          <a class="navbar-brand title font-weight-lighter" href="{{ site.baseurl }}/">
-            {%- if site.title == "blank" -%}
+          {%- comment -%} Language of this page, and where the same page lives in the other language {%- endcomment -%}
+          {%- assign cur_lang = page.lang | default: 'en' -%}
+          {%- if cur_lang == 'zh' -%}
+            {%- assign home_url = '/zh/' -%}
+            {%- assign blog_url = '/zh/blog/' -%}
+            {%- assign alt_url = page.url | remove_first: '/zh' -%}
+            {%- assign alt_home = '/' -%}
+          {%- else -%}
+            {%- assign home_url = '/' -%}
+            {%- assign blog_url = '/blog/' -%}
+            {%- assign alt_url = page.url | prepend: '/zh' -%}
+            {%- assign alt_home = '/zh/' -%}
+          {%- endif -%}
+          {%- assign alt_pages = site.pages | where: "url", alt_url | size -%}
+          {%- assign alt_docs = site.documents | where: "url", alt_url | size -%}
+          {%- if alt_pages == 0 and alt_docs == 0 -%}
+            {%- assign alt_url = alt_home -%}
+          {%- endif -%}
+          {% if page.permalink != home_url -%}
+          <a class="navbar-brand title font-weight-lighter" href="{{ home_url | relative_url }}">
+            {%- if cur_lang == 'zh' -%}
+              {{- site.data.zh.name -}}
+            {%- elsif site.title == "blank" -%}
               {%- if site.first_name -%}
                 <span class="font-weight-bold">{{- site.first_name -}}&nbsp;</span>
               {%- endif -%}
@@ -37,16 +57,16 @@
           <div class="collapse navbar-collapse text-right" id="navbarNav">
             <ul class="navbar-nav ml-auto flex-nowrap">
 
-              {%- for page in site.pages -%}
-                {% if page.permalink == '/' %}
-                  {% assign about_title = page.title %}
+              {%- for p in site.pages -%}
+                {% if p.permalink == home_url %}
+                  {% assign about_title = p.title %}
                 {% endif %}
               {% endfor %}
 
               <!-- About -->
-              <li class="nav-item {% if page.permalink == '/' %}active{% endif %}">
-                <a class="nav-link" href="{{ '/' | relative_url }}">{{ about_title }}
-                  {%- if page.permalink == '/' -%}
+              <li class="nav-item {% if page.permalink == home_url %}active{% endif %}">
+                <a class="nav-link" href="{{ home_url | relative_url }}">{{ about_title }}
+                  {%- if page.permalink == home_url -%}
                   <span class="sr-only">(current)</span>
                   {%- endif -%}
                 </a>
@@ -54,7 +74,7 @@
               {% if site.blog_nav_title %}
               <!-- Blog -->
               <li class="nav-item {% if page.url contains 'blog' %}active{% endif %}">
-                <a class="nav-link" href="{{ '/blog/' | relative_url }}">{{ site.blog_nav_title }}
+                <a class="nav-link" href="{{ blog_url | relative_url }}">{% if cur_lang == 'zh' %}{{ site.data.zh.blog_nav_title }}{% else %}{{ site.blog_nav_title }}{% endif %}
                   {%- if page.url contains 'blog' -%}
                   <span class="sr-only">(current)</span>
                   {%- endif -%}
@@ -65,7 +85,8 @@
               <!-- Other pages -->
               {%- assign sorted_pages = site.pages | sort: "nav_order" -%}
               {%- for p in sorted_pages -%}
-              {%- if p.nav and p.autogen == nil -%}
+              {%- assign p_lang = p.lang | default: 'en' -%}
+              {%- if p.nav and p.autogen == nil and p_lang == cur_lang -%}
               {%- if p.dropdown %}
               <li class="nav-item dropdown {% if page.title == p.title %}active{% endif %}">
                 <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{ p.title }}
@@ -94,6 +115,11 @@
               {%- endif -%}
               {%- endif -%}
               {% endfor -%}
+
+              <!-- Language switch -->
+              <li class="nav-item">
+                <a class="nav-link" href="{{ alt_url | relative_url }}" title="{% if cur_lang == 'zh' %}English version{% else %}中文版{% endif %}">{% if cur_lang == 'zh' %}EN{% else %}中文{% endif %}</a>
+              </li>
               {%- if site.enable_darkmode %}
 
               <!-- Toogle theme mode -->
